@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנגלית עם ארבל</title>
+<meta name="claude:search" content="An English practice game for grade 7 with a talent-show theme. Students learn 85 words with flashcards, quizzes, matching and a speed game, practice the Present Progressive in all its forms, read short texts with questions and take a mock exam. Every learned word fills a seat in the audience. Crimson stage look, explanations in Hebrew.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c12);--ink:light-dark(#2a0a14,#fdeef1);--mut:light-dark(#6d4d57,#c9a5af);--red:light-dark(#c4123f,#c4123f);--rt:light-dark(#b30f38,#ff8ba5);--soft:light-dark(#fdeef1,#2c141d);--line:light-dark(#efd0d8,#51303b);--y:#ffd43b;--ok:light-dark(#0b6e63,#5fd6c6);--okb:light-dark(#dcf5f1,#0f332f);--no:light-dark(#a8320a,#ffab88);--nob:light-dark(#ffeadf,#3f1e10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0}
+.w{max-width:1100px;margin:0 auto;padding-inline:16px}
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;color:#fff;font:700 16px Assistant,sans-serif;padding:0 14px;min-height:50px;cursor:pointer;border-bottom:4px solid transparent}
+nav button[aria-current=true]{border-color:var(--y)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.s:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.hero{background:var(--red);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:18px 26px}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.hero p{font-size:18px;margin:10px 0 16px}
+.stat{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:700}
+.stat b{font:400 26px "Secular One",sans-serif;margin-inline-end:5px}
+@media(max-width:480px){nav{justify-content:space-between}nav.w{padding-inline:6px}nav button{font-size:15px;padding:0 7px}}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);gap:14px}}
+.btn{border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800;font-size:17px;min-height:48px;padding:8px 22px;border-radius:12px;cursor:pointer}
+.btn.y{background:var(--y);border-color:var(--y);color:#2a0a14;font-size:19px;min-height:54px}
+.btn.o{background:transparent;color:var(--rt);border-color:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row [data-say]{margin-top:0!important}
+main{padding-block:26px 70px;min-height:60vh}
+section{margin-bottom:38px}
+.sub{color:var(--mut);margin:6px 0 16px;max-width:65ch}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:30px}
+.m{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;border-top:2px solid var(--line);padding:14px 4px;cursor:pointer;font-size:16px;min-height:76px}
+.m:hover{background:var(--soft)}
+.m span:first-child{flex:1}.m b{display:block;font:400 19px/1.2 "Secular One",sans-serif}.m small{font-size:15px;color:var(--mut)}
+.st{flex:none;display:inline-flex}.st svg{width:22px;height:22px;fill:var(--line)}.st .on{fill:#f0b400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{border:2px solid var(--line);background:none;border-radius:99px;min-height:44px;padding:4px 16px;font-weight:700;font-size:16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{direction:ltr;unicode-bidi:isolate}
+.box{max-width:720px;margin:0 auto}
+.prog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 20px}.prog i{display:block;height:100%;background:var(--red);border-radius:6px}
+.q{font-size:clamp(21px,4vw,28px);font-weight:700;line-height:1.4;margin:8px 0 18px}
+.q.big{font-size:clamp(32px,7vw,48px);font-weight:800;text-align:center;margin:18px 0 24px}
+.q u,.sq u{text-decoration-color:var(--rt);text-decoration-thickness:3px;text-underline-offset:4px;color:var(--rt)}
+.bl{display:inline-block;width:4.2em;border-bottom:3px solid var(--rt)}
+.opts{display:grid;gap:10px}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:54px;padding:10px 16px;font-size:18px;font-weight:600;cursor:pointer;text-align:start}
+.opts button:not(:disabled):hover{border-color:var(--rt)}
+.opts button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.opts .r{border-color:var(--ok)!important;background:var(--okb)!important}.opts .x{border-color:var(--no)!important;background:var(--nob)!important}
+input,textarea{font:600 18px Assistant,sans-serif;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+textarea{min-height:96px;resize:vertical}
+.fb{border-radius:12px;padding:14px 16px;margin:16px 0}.fb.r{background:var(--okb);color:var(--ok)}.fb.x{background:var(--nob);color:var(--no)}
+.fb b{font-size:19px}.fb p{color:var(--ink);margin-top:4px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:52px;margin-bottom:14px}
+.tiles button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:48px;padding:4px 14px;font-size:18px;font-weight:700;cursor:pointer}
+.tiles button:disabled{opacity:.25}
+.tiles.a{border-bottom:3px solid var(--line);padding-bottom:8px}.tiles.a button{background:var(--soft);border-color:var(--red)}
+.card{display:block;width:100%;min-height:290px;border:0;border-radius:20px;background:var(--red);color:#fff;padding:26px 20px;cursor:pointer;text-align:center;font-size:18px}
+.card b{display:block;font:400 clamp(34px,8vw,54px)/1.1 "Secular One",sans-serif;margin-bottom:10px}
+.card.f{background:var(--y);color:#2a0a14}.card.f b{font-size:clamp(28px,6vw,40px)}
+.card span{display:block;margin-top:8px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:60px;padding:6px;font-size:17px;font-weight:700;cursor:pointer}
+.match button.sel{background:var(--red);color:#fff;border-color:var(--red)}.match button.bad{background:var(--nob);border-color:var(--no)}.match button:disabled{opacity:.25}
+.read{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:start}
+.text{background:var(--soft);border-radius:18px;padding:22px;font-size:18px;line-height:1.75}
+.text h3{font-size:26px;margin-bottom:12px}.text p+p{margin-top:12px}
+@media(min-width:861px){.text{position:sticky;top:66px;max-height:calc(100vh - 84px);overflow:auto}}
+@media(max-width:860px){.read{grid-template-columns:minmax(0,1fr)}}
+.g{border-bottom:2px dotted var(--rt);cursor:help}
+.s.t{cursor:pointer;border-radius:4px}.s.t:hover,.s.sel{background:var(--y);color:#2a0a14}.s.ans{background:var(--okb);box-shadow:0 2px 0 var(--ok)}
+.sq{border-top:2px solid var(--line);padding:16px 0}.sq>p:first-child{font-weight:700;font-size:18px;margin-bottom:10px}
+.sq .opts button{min-height:46px;padding:7px 14px;font-size:17px}
+.toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:90vw;background:#2a0a14;color:#fff;border:2px solid var(--y);padding:10px 20px;border-radius:12px;font-weight:700;font-size:18px;z-index:9}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 34px}
+.rules h3{color:var(--rt);margin-bottom:6px}.rules .en{font-weight:700;margin-top:6px}.rules i{font-style:normal;color:var(--rt)}
+.end{text-align:center;padding-top:20px}.end .st svg{width:62px;height:62px}.end .row{justify-content:center;margin-top:20px}
+.miss{text-align:start;margin-top:24px}.miss li{margin:8px 0}
+.scene{max-width:720px;margin:0 auto 14px}.scene svg{width:100%;height:auto;border-radius:14px;display:block}
+.wl{columns:3 250px;column-gap:30px;padding:0;margin:0;list-style:none}.wl li{break-inside:avoid;border-top:1px solid var(--line);padding:6px 0;display:flex;justify-content:space-between;gap:10px}
+.spot{animation:sp 7s ease-in-out infinite alternate;transform-origin:400px -40px}@keyframes sp{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.ball{animation:bl 1.1s ease-in-out infinite alternate}@keyframes bl{to{transform:translateY(-16px)}}
+@media(prefers-reduced-motion:reduce){.spot,.ball{animation:none}}
+</style>
+</head>
+<body>
+<header><nav class="w" id="nav" aria-label="ניווט"></nav></header>
+<div id="top"></div>
+<main class="w" id="view"></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const DISP={"of course":"of course (not)","own":"(your) own","take part":"take part (in)","win":"win (won)"};
+const CONF=[["chance","opportunity"],["appear","perform","entertain"],["practice","exercise","training","prepared","try out"],["popular","well-known","successful"],["competition","race","event","quiz","compete"],["similar","the same","like"],["it doesn't matter","I don't mind","that's all right","of course"],["champion","player","athlete","professional"],["great","perfect"],["huge","heavy"],["win","success","successful","champion"],["goal","dream","wish"],["compete","take part","win"],["puzzle","quiz"],["necessary","key","valuable","serious"],["own","personal"],["role","role model"],["at least","more or less"],["effort","training","practice"],["prove","discover"]];
+
+/* ---------- Present Progressive ---------- */
+const ING={dbl:"run swim sit get stop plan win shop cut put begin hit chat jog",e:"write make take ride dance come have use smile practice compete give drive bake",ie:"lie tie die",s:"play study read eat watch fly sleep cry snow open listen visit wait see fix show wear draw"};
+const INGW={dbl:"הפועל נגמר בעיצור, תנועה קצרה, עיצור ← מכפילים את האות האחרונה ומוסיפים ing.",e:"הפועל נגמר ב־e שלא שומעים ← מורידים את ה־e ומוסיפים ing.",ie:"הפועל נגמר ב־ie ← מחליפים ל־y ומוסיפים ing.",s:"פועל רגיל ← פשוט מוסיפים ing, בלי לשנות כלום."};
+const POS=[["Maya ___ a song right now.","sing","is singing"],["The boys ___ football in the park.","play","are playing"],["I ___ an email to my friend.","write","am writing"],["Look! The dog ___ after the cat.","run","is running"],["We ___ for the bus.","wait","are waiting"],["My father ___ dinner at the moment.","make","is making"],["The audience ___ loudly.","clap","is clapping",["are clapping"]],["You ___ a great job!","do","are doing"],["The baby ___ in her bed.","lie","is lying"],["Tom and Dana ___ in the pool.","swim","are swimming"],["It ___ outside. Take an umbrella!","rain","is raining"],["Listen! Someone ___ the guitar.","play","is playing"],["I ___ on the sofa and reading.","sit","am sitting"],["The athletes ___ for the big race.","practice","are practicing",["are practising"]],["My sister ___ a red dress today.","wear","is wearing"],["The students ___ a science project.","plan","are planning"],["Our team ___ the game!","win","is winning"],["The birds ___ over the sea.","fly","are flying"],["The judge ___ the points.","write","is writing"],["We ___ a cake for the party.","bake","are baking"],["My cousins ___ from Haifa today.","come","are coming"],["She ___ her bike to school now.","ride","is riding"],["The singer ___ onto the stage.","walk","is walking"],["I ___ hard for the test this week.","study","am studying"]];
+const NEG=[["Maya ___ now. She is singing.","sleep","is not sleeping"],["The boys ___ TV at the moment.","watch","are not watching"],["I ___ to you. I'm talking to Dan!","talk","am not talking"],["We ___ dinner now.","eat","are not eating"],["It ___ today. It's sunny.","rain","is not raining"],["My phone ___.","work","is not working"],["The children ___ in the garden.","run","are not running"],["You ___ to me!","listen","are not listening"],["Ben ___ the drums. He is playing the guitar.","play","is not playing"],["The dog ___. It is sleeping.","move","is not moving"],["They ___ in the competition this year.","compete","are not competing"],["I ___ a coat because it's hot.","wear","am not wearing"],["My parents ___ today. They are at home.","work","are not working"],["The teacher ___ on a chair.","sit","is not sitting"],["Our team ___ the game.","win","is not winning"],["Dana and I ___ a letter.","write","are not writing"]];
+const YN=[["She is singing a song.","Is she singing a song?"],["They are playing chess.","Are they playing chess?"],["The dog is sleeping.","Is the dog sleeping?"],["The students are writing a test.","Are the students writing a test?"],["It is raining.","Is it raining?"],["Tom is wearing a hat.","Is Tom wearing a hat?"],["Your friends are waiting outside.","Are your friends waiting outside?"],["The band is performing now.","Is the band performing now?"],["He is running in the race.","Is he running in the race?"],["Dana and Noa are dancing.","Are Dana and Noa dancing?"],["The judge is smiling.","Is the judge smiling?"],["We are winning the game.","Are we winning the game?"],["The baby is crying.","Is the baby crying?"],["Your parents are cooking dinner.","Are your parents cooking dinner?"],["Ben is making a cake.","Is Ben making a cake?"],["The players are practicing today.","Are the players practicing today?"]];
+const SHORT=[["Is Maya singing?","Yes, she is.",["Yes, she does.","Yes, she singing."]],["Are they playing?","No, they aren't.",["No, they don't.","No, they isn't."]],["Are you studying? (you = אתה)","Yes, I am.",["Yes, I are.","Yes, I do."]],["Is it raining?","No, it isn't.",["No, it doesn't.","No, it not."]],["Is Tom juggling?","Yes, he is.",["Yes, Tom does.","Yes, he's juggle."]],["Are the dogs sleeping?","Yes, they are.",["Yes, they is.","Yes, it is."]],["Is your mother working?","No, she isn't.",["No, she aren't.","No, he isn't."]],["Are you and Dan eating?","Yes, we are.",["Yes, I am.","Yes, we do."]],["Am I speaking too fast?","Yes, you are.",["Yes, I am.","Yes, you do."]],["Are the girls dancing?","No, they aren't.",["No, she isn't.","No, they don't."]]];
+// [answer with **asked part**, question(s)]
+const WHI=[["Maya is singing **a pop song**.",["What is Maya singing?"]],["The boys are playing **in the park**.",["Where are the boys playing?"]],["Dan is running **because he is late**.",["Why is Dan running?"]],["They are eating **pizza**.",["What are they eating?"]],["She is talking to **her teacher**.",["Who is she talking to?","Whom is she talking to?","To whom is she talking?"]],["The dog is sleeping **on the sofa**.",["Where is the dog sleeping?"]],["We are going **to the beach**. (we ← you)",["Where are you going?"]],["The students are writing **a test**.",["What are the students writing?"]],["He is crying **because he lost the game**.",["Why is he crying?"]],["Noa is wearing **a yellow dress**.",["What is Noa wearing?"]],["They are practicing **at the stadium**.",["Where are they practicing?"]],["I am reading **a book about space**. (I ← you)",["What are you reading?"]],["Tom is going to school **by bus**.",["How is Tom going to school?"]],["The band is performing **on the big stage**.",["Where is the band performing?"]],["The girls are laughing **because the film is funny**.",["Why are the girls laughing?"]],["Dad is making **a cake**.",["What is Dad making?"]],["Ben is **playing the guitar**.",["What is Ben doing?"]],["The children are **swimming**.",["What are the children doing?"]]];
+const WHS=[["**Maya** is singing a pop song.",["Who is singing a pop song?"]],["**The boys** are playing in the park.",["Who is playing in the park?"]],["**Dan** is running fast.",["Who is running fast?"]],["**My parents** are cooking dinner.",["Who is cooking dinner?"]],["**The phone** is ringing.",["What is ringing?"]],["**The judge** is writing the points.",["Who is writing the points?"]],["**Tom and Noa** are dancing.",["Who is dancing?"]],["**A big bus** is coming.",["What is coming?"]],["**The champion** is smiling.",["Who is smiling?"]],["**My sister** is wearing a red hat.",["Who is wearing a red hat?"]],["**The students** are taking part in the quiz.",["Who is taking part in the quiz?"]],["**Dad** is making a cake.",["Who is making a cake?"]],["**A ball** is falling from the roof.",["What is falling from the roof?"]],["**The players** are waiting outside.",["Who is waiting outside?"]]];
+// [answer, correct q, wrong qs]
+const WHM=[["**Dana** is reading a book.","Who is reading a book?",["What is Dana reading?","Who are reading a book?"]],["Dana is reading **a book**.","What is Dana reading?",["Who is reading a book?","What Dana is reading?"]],["The team is practicing **at school**.","Where is the team practicing?",["Who is practicing at school?","Where the team is practicing?"]],["**The team** is practicing at school.","Who is practicing at school?",["Where is the team practicing?","Who does practicing at school?"]],["Tom is laughing **because the clown is funny**.","Why is Tom laughing?",["Who is laughing?","Why does Tom laughing?"]],["**Tom and Ben** are eating ice cream.","Who is eating ice cream?",["What are Tom and Ben eating?","Who eating ice cream?"]],["Tom and Ben are eating **ice cream**.","What are Tom and Ben eating?",["What is Tom and Ben eating?","Who is eating ice cream?"]],["The girls are **dancing**.","What are the girls doing?",["Who is dancing?","What are the girls dance?"]],["**The girls** are dancing.","Who is dancing?",["What are the girls doing?","Who the girls dancing?"]],["They are flying **to London**.","Where are they flying?",["Where they are flying?","Who is flying to London?"]]];
+const FIX=[["She singing a song.","She is singing a song.","חסר הפועל be: is."],["They is playing football.","They are playing football.","they ← are."],["I am write a letter.","I am writing a letter.","אחרי am / is / are הפועל מקבל ing."],["He is runing in the park.","He is running in the park.","run ← running, מכפילים את ה־n."],["We are makeing a cake.","We are making a cake.","make ← making, מורידים את ה־e."],["Dan doesn't sleeping now.","Dan is not sleeping now.","בשלילה משתמשים ב־isn't ולא ב־doesn't."],["Are she reading a book?","Is she reading a book?","she ← is."],["What they are doing?","What are they doing?","בשאלה be בא לפני הנושא."],["Who are singing the song?","Who is singing the song?","כשהשאלה היא על הנושא, אחרי Who בא is."],["Does Tom playing chess?","Is Tom playing chess?","ב־Present Progressive אין do / does."],["I not am eating now.","I am not eating now.","not בא אחרי am."],["The children is swimming.","The children are swimming.","children הם רבים ← are."],["Where you are going?","Where are you going?","בשאלה be בא לפני הנושא."],["The cat is lieing on my bed.","The cat is lying on my bed.","lie ← lying."],["Maya is dance on the stage.","Maya is dancing on the stage.","אחרי is הפועל מקבל ing: dancing."],["Why is the boys laughing?","Why are the boys laughing?","the boys הם רבים ← are."],["My friends aren't play now.","My friends are not playing now.","גם בשלילה צריך ing."],["It raining today.","It is raining today.","חסר is."]];
+const SCENE=[["What is Maya doing?","She is singing.",["She is sleeping.","She singing."]],["Who is juggling?","Tom is.",["Ben is.","Tom does."]],["Is Ben playing the drums?","No, he isn't.",["Yes, he is.","No, he doesn't."]],["What is Rex doing?","He is sleeping.",["He is running.","He is eating."]],["Who is sitting at the table?","Ms. Gold is.",["Maya is.","Rex is."]],["Are Maya and Ben sleeping?","No, they aren't.",["Yes, they are.","No, she isn't."]],["What is Ms. Gold doing?","She is writing.",["She is dancing.","She is write."]],["What is Ben playing?","He is playing the guitar.",["He is playing football.","He plays drums."]],["How many balls is Tom juggling?","Three.",["Five.","One."]],["Where is Rex sleeping?","On the stage.",["In a bed.","Under the table."]],["Is Maya wearing a yellow dress?","Yes, she is.",["No, she isn't.","Yes, she does."]],["Is Tom sitting?","No, he isn't. He is standing.",["Yes, he is.","No, he isn't. He is sleeping."]]];
+
+/* ---------- Reading ---------- sentences are split with | */
+const TEXTS=[
+{t:"The Talent Show",he:"מופע כישרונות",g:{backstage:"מאחורי הקלעים",nervous:"לחוץ",curtain:"מסך",clapping:"מוחא כפיים",whispers:"לוחש",smile:"חיוך"},p:[
+"It is seven o'clock in the evening.| The school hall is full, and the audience is waiting for the talent show.| Twelve students are taking part this year.",
+"Backstage, everyone is busy.| Lior is practicing his magic trick for the last time.| The twins, Gali and Adi, are putting on their dancing shoes.| Only Noam is not doing anything.| He is sitting on a box and looking at the floor.",
+"\"What's wrong?\" asks his friend Lior.| \"I can't go onto the stage,\" Noam whispers.| \"My heart is beating so fast!| I'm not a professional singer.| What if I sing badly?\"",
+"\"It doesn't matter,\" says Lior.| \"You practiced every day for at least a month.| Look at the front row.| Your grandmother is holding a huge sign with your name on it!\"",
+"Noam looks through the curtain and sees her.| Now he is smiling.| He takes his guitar and walks onto the stage.| Five minutes later, the audience is standing and clapping."],
+q:[["mc","Where are the students at the beginning of the story?","Backstage",["At home","In the park","In a shop"]],
+["mc","What is Lior doing?","Practicing a magic trick",["Putting on shoes","Playing the guitar","Holding a sign"]],
+["mc","Why is Noam sitting on a box?","He is afraid to sing on stage.",["He is tired after dancing.","He lost his guitar.","He is angry with Lior."]],
+["tap","Tap the sentence that shows that Noam's body feels the stress.","My heart is beating so fast"],
+["mc","True or false? Noam practiced for only one week.","False",["True"]],
+["mc","Who is holding a sign?","Noam's grandmother",["Lior","The twins","The judge"]],
+["mc","What can we understand from the last sentence?","The audience loved Noam's song.",["The audience was angry.","The show was very long.","Noam sang badly."]],
+["open","What helped Noam go onto the stage? Write a full sentence.","Lior told him that it doesn't matter and that he practiced a lot. He also saw his grandmother with a huge sign."]]},
+{t:"An Interview with a Young Athlete",he:"ריאיון עם ספורטאית צעירה",g:{interviewer:"מראיין",junior:"נוער",medal:"מדליה",tired:"עייפה",coach:"מאמן",swimmer:"שחיינית",weekend:"סוף שבוע"},p:[
+"Tamar Levi is 13 years old, and she is a swimmer.| We are talking to her at the pool, one week before a big competition.",
+"Reporter: Tamar, how often do you practice?| Tamar: Six days a week.| I get up at five o'clock and swim before school.| It takes a lot of effort, but I don't mind.",
+"Reporter: What do you eat?| Tamar: Healthy food, of course!| But on weekends I eat pizza like everyone else.",
+"Reporter: Who is your role model?| Tamar: My mother.| She isn't an athlete.| She is a nurse, and she works at night.| She never says \"I can't\".",
+"Reporter: What are you doing this week?| Tamar: I'm not swimming long distances now, because my coach wants me to rest.| I'm sleeping more, and I'm watching videos of my past races.",
+"Reporter: Do you expect to win?| Tamar: I want to win, but that is not my goal.| My goal is to swim faster than I did last year.| If I do that, it is a success, even if I lose."],
+q:[["mc","When is the big competition?","In one week",["Today","In one month","Last year"]],
+["mc","When does Tamar swim on school days?","Before school",["After school","At night","Only on weekends"]],
+["mc","True or false? Tamar never eats pizza.","False",["True"]],
+["mc","Why is Tamar's mother her role model?","She works hard and never gives up.",["She is a famous swimmer.","She is Tamar's coach.","She cooks healthy food."]],
+["tap","Tap the sentence that explains why Tamar is not swimming long distances this week.","I'm not swimming long distances now"],
+["mc","\"She never says 'I can't'.\" Who is \"she\"?","Tamar's mother",["Tamar","The reporter","The coach"]],
+["mc","What is Tamar's goal?","To swim faster than last year",["To win a medal","To become a nurse","To sleep more"]],
+["open","What is Tamar doing this week? Write two things. (Use the Present Progressive.)","She is sleeping more, and she is watching videos of her past races."]]},
+{t:"The Puzzle Room",he:"חדר הפאזלים",g:{missing:"חסר",pieces:"חלקים",library:"ספרייה",neighbors:"שכנים",weather:"מזג אוויר",corner:"פינה"},p:[
+"There is a small room in the public library of our town.| In the past, it was full of old chairs.| Today there is one huge table in it, and on the table there is a puzzle with 5,000 pieces.",
+"The puzzle belongs to everyone.| You come in, find a piece, put it in its place and go home.| It is free, and there is only one instruction on the wall: \"Don't take pieces home!\"",
+"It is Tuesday afternoon now, and it is raining.| Mr. Cohen, who is 80, is working on the sky.| Next to him, two girls are looking for the eyes of a tiger.| They don't know him, but they are talking and laughing together.",
+"\"That is the key to this project,\" says Rina, the librarian.| \"The picture is not important.| In a normal week, neighbors don't talk to each other.| Here, children and adults meet and become friends.\"",
+"Last month they finished their first puzzle, but one piece was missing.| Rina discovered it a week later, inside her own bag!"],
+q:[["mc","What was in the room in the past?","Old chairs",["A tiger","Computers","Many books"]],
+["mc","How much do you pay to do the puzzle?","Nothing",["5 shekels","80 shekels","The text doesn't say"]],
+["mc","What are the two girls looking for?","The eyes of a tiger",["The sky","Rina's bag","A chair"]],
+["mc","True or false? The girls knew Mr. Cohen before they met in the room.","False",["True"]],
+["tap","Tap the sentence that proves your last answer.","They don't know him"],
+["mc","Why does Rina like the project?","People meet and become friends.",["The pictures are beautiful.","The library makes money.","It is quiet."]],
+["mc","Where was the missing piece?","In Rina's bag",["Under the table","At Mr. Cohen's house","On the wall"]],
+["open","Do you want to visit this room? Why or why not?","Yes, I do, because I like puzzles and I want to meet new people. / No, I don't, because puzzles are boring for me."]]},
+{t:"Messages from the Race",he:"הודעות מהמרוץ",g:{finish:"סיום",crowd:"קהל",blue:"כחול",knee:"ברך",line:"קו",water:"מים"},p:[
+"Yoav: Hi Mom! I'm standing next to the park.| The city race is starting in ten minutes!",
+"Mom: Great! I'm still at work, so I can't see it.| Tell me everything.| What is Dad doing?",
+"Yoav: He is exercising near the trees.| He is wearing his blue shirt and that silly hat.| He looks very serious.",
+"Mom: Is Grandpa running too?| Yoav: Of course not! He is sitting in the shade and eating my sandwich.",
+"Yoav: They are running now!| Dad isn't running fast. He is number 60, more or less.| Mom: It doesn't matter. He is doing it for his heart, not for the cash prize.",
+"Yoav: Mom! A man fell and hurt his knee, and Dad is helping him.| Everybody is running past them.",
+"Yoav: Dad is reaching the finish line now. He is the last one, with the man on his arm.| The audience is shouting his name!| Mom: He lost the race, but he is my champion."],
+q:[["mc","Why isn't Mom at the race?","She is at work.",["She is sick.","She is running.","She is with Grandpa."]],
+["mc","What is Dad wearing?","A blue shirt and a hat",["A blue hat","A red shirt","A coat"]],
+["mc","What is Grandpa doing?","Eating a sandwich",["Running","Helping a man","Exercising near the trees"]],
+["mc","Why is Dad running in the race?","To be healthy",["To win money","To be famous","To help Yoav"]],
+["tap","Tap the message part that tells us why Dad stopped running fast and finished last.","A man fell and hurt his knee"],
+["mc","True or false? Dad won the race.","False",["True"]],
+["mc","How does Mom feel at the end?","Proud of Dad",["Angry with Dad","Bored","Afraid"]],
+["open","Why does Mom call Dad \"my champion\"?","Because he stopped to help a man who fell. He lost the race, but he did a good thing."]]},
+{t:"My Role Model",he:"המודל לחיקוי שלי",g:{deaf:"חירש",hear:"לשמוע",drums:"תופים",feels:"מרגיש",floor:"רצפה",band:"להקה"},p:[
+"This is my project about a person I love.| My role model is not a well-known singer or a professional player.| He is my uncle Eitan.",
+"Eitan is deaf.| He can't hear, but he has a great musical ability.| He plays the drums!| How does he do it?| He takes off his shoes and feels the music through the floor.",
+"When Eitan was a child, people told him, \"Music is not for you.\"| He was angry, and he wanted to prove that they were wrong.| He practiced for years.| At first he played badly, but he didn't stop.",
+"Today he has his own band.| This week they are preparing for a huge event in Tel Aviv.| Right now, he is practicing in our living room, and all the windows are shaking!",
+"Eitan also teaches deaf children to play.| He doesn't take money for the lessons.| \"I give them the opportunity that I didn't have,\" he says.| I am not good at music, but Eitan taught me something valuable: try before you say no."],
+q:[["mc","Who is the writer's role model?","The writer's uncle",["A famous singer","A football player","A teacher at school"]],
+["mc","How does Eitan \"hear\" the music?","He feels it through the floor.",["He uses a big phone.","He looks at the singer.","The band tells him."]],
+["tap","Tap the sentence that shows that some people didn't believe in Eitan.","When Eitan was a child"],
+["mc","True or false? Eitan played well from the first day.","False",["True"]],
+["mc","What is Eitan doing right now?","Practicing in the living room",["Performing in Tel Aviv","Teaching children","Sleeping"]],
+["mc","How much do the children pay for the lessons?","Nothing, the lessons are free.",["A lot of cash","Double","The text doesn't say"]],
+["mc","What did the writer learn from Eitan?","To try before saying no",["To play the drums","To speak louder","To buy shoes"]],
+["open","Who is your role model? Write 2 sentences and explain why.","My role model is my grandmother. She works hard and she always helps people."]]},
+{x:1,t:"The Robot Team",he:"צוות הרובוטים",g:{},p:[
+"Five students from Haifa are standing around a small robot.| Its name is Pita, and it is not moving.",
+"\"We have only one hour,\" says Shira.| \"The competition is starting at four!\"| Teams from ten schools are taking part in this event.| Each robot must collect twenty balls and put them in a box.",
+"Yesterday Pita was perfect.| Today it is turning around and around like a dog that is looking for its tail.| Omer is reading the instructions again.| Shira is checking the computer.| Nobody is talking.",
+"Then a girl from another team comes to their table.| \"Are you having a problem?\" she asks.| \"We had the same problem in the past.| You need to clean the wheels.\"| She is right!| There is a piece of paper in one wheel.",
+"At four o'clock Pita is ready.| It collects eighteen balls and gets second place.| The team that wins is the team of the girl who helped them.| \"Are you sorry that you helped us?\" Omer asks her.| \"Of course not,\" she says.| \"It is more fun to win against good players.\""],
+q:[["mc","What is Pita?","A robot",["A dog","A student","A kind of food"]],
+["mc","What must each robot do?","Collect balls",["Clean wheels","Run fast","Read instructions"]],
+["mc","True or false? Pita worked well the day before the competition.","True",["False"]],
+["tap","Tap the sentence that tells us what the real problem was.","There is a piece of paper"],
+["mc","Who won the competition?","The team of the girl who helped",["Shira and Omer's team","Nobody","A team from Tel Aviv"]],
+["open","Why isn't the girl sorry that she helped them?","Because she thinks that it is more fun to win against good players."]]},
+{x:1,t:"Free Concert in the Park",he:"קונצרט חינם בפארק",g:{},p:[
+"Hi Ella,| I'm writing to you from the park near my house.| There is a free concert here tonight, and I am helping!",
+"My role is small but important.| I am giving water to the musicians.| Right now they are practicing on the stage.| The singer has a wonderful voice, but she is not singing now because she is drinking hot tea.",
+"A thousand people are sitting on the grass.| My little brother is not sitting.| He is dancing in front of everyone, and he dances badly!| People are laughing, but he doesn't mind.",
+"There was one problem.| At six o'clock the lights stopped working.| No lights, no concert!| Then my neighbor Mr. Peretz appeared with a heavy box.| He fixes lights in a theater, and he had everything that was necessary.| Now he is standing on the stage, and the audience is clapping for him.",
+"I'm sending you a photo.| Next year you must come with me!| Yours, Romi"],
+q:[["mc","What is Romi doing in the park?","Giving water to the musicians",["Singing on the stage","Selling tickets","Fixing the lights"]],
+["mc","Why isn't the singer singing now?","She is drinking tea.",["She is sick.","She is angry.","She is dancing."]],
+["mc","True or false? People must pay to see the concert.","False",["True"]],
+["tap","Tap the sentence that tells us about the problem at the concert.","At six o'clock the lights"],
+["mc","How did Mr. Peretz help?","He fixed the lights.",["He played music.","He brought water.","He danced."]],
+["open","What is Romi's little brother doing, and how does he feel about it?","He is dancing in front of everyone. People are laughing, but he doesn't mind."]]}
+];
+
+const WORDS=`ability|יכולת|the power or skill to do something|Dolphins have the ___ to jump high out of the water.|audience,cash,topic|She has the ability to learn languages fast.
+adult|מבוגר|a person who is not a child anymore|You are only 12, so you must come to the pool with an ___.|event,effort,opportunity|Every child must come with an adult.
+angry|כועס|feeling very upset with someone|Mom was ___ because I broke her new phone.|healthy,musical,free|My teacher is angry with the noisy boys.
+appear|להופיע (להיראות פתאום)|to start to be seen|After the rain stops, a rainbow can ___ in the sky.|collect,prove,compete|The stars appear in the sky at night.
+at least|לכל הפחות|this number or more, not less|You need ___ eight hours of sleep every night.|onto,just a minute,the same|We need at least five players.
+athlete|ספורטאי|a person who does sports and competes|The ___ runs ten kilometers every morning before breakfast.|judge,puzzle,voice|The athlete is running very fast.
+audience|קהל|the people who watch a show or a concert|The ___ clapped loudly at the end of the show.|distance,instruction,goal|The audience is clapping loudly.
+badly|בצורה רעה|not well, in a bad way|He played ___, so his team lost the game.|perfect,healthy,at least|I sing badly but I dance well.
+become|להפוך ל־|to start to be something|She studies hard because she wants to ___ a doctor.|collect,entertain,reach|He wants to become a famous singer.
+cash|מזומן|money in coins and paper, not a credit card|This shop doesn't take credit cards. You must pay in ___.|effort,chance,training|I have no cash in my bag.
+champion|אלוף|the winner of a competition|She won all the games, and now she is the world ___.|audience,topic,project|Our new champion is only twelve.
+chance|סיכוי / הזדמנות|when it is possible that something will happen|Take an umbrella. There is a ___ of rain today.|stage,role,quiz|We have a good chance of winning.
+collect|לאסוף|to bring things together from different places|My brothers ___ old coins and keep them in a box.|appear,dream,compete|I collect stamps from many countries.
+compete|להתחרות|to try to win against other people|Runners from ten countries ___ in the big race.|collect,discover,entertain|Ten teams compete for the big prize.
+competition|תחרות|an event where people try to win|Twenty dancers are in the ___, but only one can win first prize.|instruction,distance,ability|She is ready for the singing competition.
+discover|לגלות|to find something new for the first time|Scientists want to ___ new kinds of fish deep in the sea.|judge,exercise,lose|Children love to discover new places.
+distance|מרחק|how far it is between two places|The ___ between my house and school is two kilometers.|audience,success,voice|The distance between the cities is short.
+double|כפול|two times as much|I was very hungry, so I asked for a ___ hamburger.|personal,serious,musical|I want a double ice cream.
+dream|לחלום / חלום|a thing you want very much, or pictures in your head when you sleep|I ___ of being a famous football player one day.|prove,collect,reach|My biggest dream is to fly.
+effort|מאמץ|the hard work you do to get something done|Learning the piano takes a lot of ___ and practice every day.|cash,audience,distance|You need to make an effort.
+entertain|לבדר|to do things that people enjoy watching|The clown is here to ___ the children at the party.|discover,expect,reach|The clowns entertain the small children.
+event|אירוע|something important or special that happens|The school's sports day is the biggest ___ of the year.|ability,adult,voice|The school is planning a special event.
+exercise|להתאמן / תרגיל|to move your body to stay strong|Doctors say that we should ___ and eat vegetables to stay healthy.|appear,lose,expect|My parents exercise in the gym.
+expect|לצפות (שמשהו יקרה)|to think that something will happen|The team played well all year, so we ___ them to win today.|collect,entertain,exercise|We expect a lot of people tonight.
+musical|מוזיקלי|about music, or good at music|The guitar and the piano are ___ instruments.|angry,heavy,final|My sister has a great musical ability.
+necessary|נחוץ / הכרחי|something you must have or do|It is ___ to drink a lot of water on a hot day.|popular,similar,angry|It is necessary to drink water.
+of course|כמובן|a way to say "yes, sure!"|"Can I use your pencil?" "Yes, ___! Take it."|more or less,at least,the same|Of course you can come with us.
+onto|על / אל|to a place on top of something|The cat jumped ___ the table and ate my sandwich.|at least,like,past|The singer is walking onto the stage.
+opportunity|הזדמנות|a time when you can do something good|The trip to London is a great ___ to practice English.|audience,distance,instruction|This job is a great opportunity.
+own|שלך, של עצמך|something that belongs only to you|I don't share a room with my brother. I have my ___ room.|public,past,total|I want to have my own room.
+past|עבר|the time before now|In the ___, people did not have phones or computers.|goal,stage,race|We learn about the past in history.
+perfect|מושלם|with no mistakes, as good as possible|She got 100 on the test. Her answers were ___!|badly,angry,heavy|Today is a perfect day for swimming.
+perform|להופיע (על במה)|to sing, dance or act in front of people|The band is going to ___ three new songs on stage tonight.|collect,lose,expect|The dancers perform in front of many people.
+personal|אישי|about one person, private|Don't read my diary! It is ___.|public,popular,musical|My diary is full of personal stories.
+player|שחקן|a person who plays a game or a sport|Each basketball ___ on the team has a number on his shirt.|judge,audience,stage|The tallest player is wearing number ten.
+popular|פופולרי|liked by many people|Everyone in my class loves this song. It is very ___.|heavy,necessary,final|Football is a very popular sport.
+practice|להתאמן / לתרגל|to do something again and again to get better|If you want to play the guitar well, you must ___ every day.|appear,lose,surprise|We practice the dance every single day.
+prepared|מוכן|ready for something|I studied all week, so I am ___ for the test.|similar,free,heavy|The students are prepared for the exam.
+professional|מקצועי|doing something as a job, for money|He is a ___ football player. Football is his job.|double,past,similar|He is training with a professional dancer.
+project|פרויקט|a big piece of work that you plan and do|Our science ___ is about water, and we have two weeks to finish it.|audience,cash,champion|Our group is working on a project.
+prove|להוכיח|to show that something is true|You say that you can swim 50 meters. Can you ___ it?|entertain,collect,become|I can prove that I am right.
+public|ציבורי|for everyone, not private|Anyone can read books in the ___ library.|personal,angry,own|The public park is open to everyone.
+puzzle|פאזל / חידה|a game with pieces or a question that makes you think|This ___ has 500 small pieces, and one is missing!|voice,audience,race|The children are doing a difficult puzzle.
+quiz|חידון|a short test or a game with questions|The teacher asked us ten questions in a short ___.|stage,distance,heart|The quiz has only ten questions.
+race|מרוץ|a competition to see who is the fastest|Dan ran faster than everyone and won the ___.|topic,voice,puzzle|Six runners are taking part in the race.
+reach|להגיע ל־|to get to a place|We must walk two more hours to ___ the top of the mountain.|collect,expect,entertain|The runners reach the city at noon.
+role|תפקיד|the part a person plays in a film or a show|In the school play, Noa has the ___ of the queen.|distance,cash,race|He has a small role in the film.
+role model|מודל לחיקוי|a person you want to be like|I want to be like my grandmother. She is my ___.|instruction,competition,opportunity|My big sister is my role model.
+final|סופי|the last one|This is the ___ lesson of the year. Tomorrow the summer holiday begins.|double,similar,musical|The judges are giving their final answer.
+free|חופשי / חינם|you do not need to pay for it|You don't need money for this concert. It is ___.|heavy,serious,angry|The tickets for the show are free.
+goal|מטרה|something you want to do and work hard for|My ___ this year is to read twenty books in English.|audience,voice,stage|Her goal is to run ten kilometers.
+great|נהדר|very, very good|We had a ___ time at the beach. We loved it!|badly,necessary,angry|You are doing a great job today.
+healthy|בריא|strong and not sick, or good for your body|Fruit and vegetables are ___ food.|angry,final,serious|My grandfather eats healthy food every day.
+heart|לב|the part of your body that moves your blood|When you run fast, your ___ beats faster.|voice,goal,stage|My heart is beating very fast.
+heavy|כבד|hard to lift or carry|I can't carry this bag. It is too ___!|free,popular,similar|She is carrying a very heavy box.
+huge|עצום|very, very big|An elephant is a ___ animal.|musical,final,double|A huge dog is running after me.
+I don't mind|לא אכפת לי|it is not a problem for me|"Can I open the window?" "Yes, ___. It's hot in here."|just a minute,more or less,in that case|I don't mind waiting for you here.
+in that case|במקרה כזה|if this is true, then...|"It's raining outside." "___, let's stay at home."|At least,More or less,Of course not|In that case we can stay at home.
+it doesn't matter|זה לא משנה|it is not important|"I forgot to bring the ball." "___. We can play another game."|At least,In the past,Just a minute|It doesn't matter if we lose today.
+judge|שופט|a person who decides who wins|The ___ gave the singer ten points out of ten.|audience,stage,topic|The judge is writing down the points.
+instruction|הוראה|words that tell you what to do|Read each ___ on the test before you answer the question.|athlete,distance,opportunity|Please read every instruction before you begin.
+just a minute|רגע רק|please wait a little|"Are you ready to go?" "___, I'm putting on my shoes."|It doesn't matter,More or less,The same|Just a minute, I am coming!
+key|מפתח / עיקרי|a thing that opens a door, or the most important thing|I can't open the door because I lost my ___.|heart,race,role|The key to success is hard work.
+life|חיים|the time when a person is alive|My great-grandmother is 95. She had a long and happy ___.|race,quiz,topic|My grandfather had a very interesting life.
+like|לאהוב / כמו|to enjoy something, or almost the same as|He swims ___ a fish!|onto,past,at least|She sings like a famous pop star.
+more or less|יותר או פחות|almost, not exactly|"Did you finish your homework?" "___. I have one more question."|In that case,Just a minute,At least|I am more or less ready now.
+lose|להפסיד|the opposite of win|If we don't score a goal soon, we are going to ___ the game.|reach,collect,appear|Nobody likes to lose a game.
+serious|רציני|not funny, important|This is not a joke. I am ___!|free,double,musical|Our coach is a very serious man.
+similar|דומה|almost the same, but not exactly|The two sisters look ___, but one is a little taller.|final,free,necessary|Your new bag is similar to mine.
+stage|במה|the place where actors and singers stand in a show|The singer is standing on the ___ and everyone is looking at her.|distance,goal,chance|The band is standing on the stage.
+success|הצלחה|when you do something well and get what you wanted|The show was a big ___. All the tickets were sold!|distance,instruction,ability|The school show was a huge success.
+successful|מוצלח|doing well and getting good results|Her shop is very ___. Hundreds of people buy there every day.|angry,heavy,past|She is a very successful writer today.
+surprise|הפתעה|something you did not expect|Don't tell Mom about the party! It's a ___.|distance,role,training|We are planning a surprise for Dad.
+take part|להשתתף ב־|to do an activity together with other people|Thirty children want to ___ in the school show.|appear,lose,prove|All the students take part in the show.
+that's all right|זה בסדר גמור|an answer when someone says sorry|"I'm sorry I'm late." "___. We didn't start yet."|At least,Of course not,In the past|That's all right, you can try again.
+the same|אותו הדבר|not different|The twins are wearing ___ shirt, so I can't tell who is who.|at least,more or less,onto|We are in the same class.
+topic|נושא|what a text, a lesson or a talk is about|The ___ of my talk is "Animals in Danger".|cash,champion,audience|The topic of the lesson is sport.
+total|סך הכול / כולל|the full number of everything together|Two tickets for 20 and one for 10. The ___ price is 50 shekels.|personal,musical,angry|The total price is fifty shekels.
+training|אימון|the lessons and practice that make you better at something|The swimmers have ___ in the pool every day at 6 a.m.|cash,topic,surprise|Our training begins at five o'clock.
+try out|להתנסות ב־|to use something to see if you like it|Come to the shop and ___ the new computer game before you buy it.|lose,become,expect|Do you want to try out my bike?
+valuable|בעל ערך|worth a lot of money, or very important|This gold ring is very ___. It costs a lot of money.|badly,angry,free|This old painting is very valuable.
+voice|קול|the sound you make when you speak or sing|She sings so well! She has a beautiful ___.|distance,project,race|The singer has a very strong voice.
+well-known|מפורסם / ידוע|famous, many people know about it|He is a ___ actor. People ask for his picture everywhere.|total,double,necessary|My aunt is a well-known writer.
+win|לנצח|to be the best in a game or a competition|If we score one more goal, we are going to ___ the game!|appear,collect,expect|Our team won the game last night.
+wish|משאלה / לבקש משאלה|something you want to happen|Close your eyes, make a ___ and blow out the candles!|race,stage,distance|I wish you a happy birthday.`.trim().split("\n").map(l=>{const[en,he,def,s,d,s2]=l.split("|");return{en,he,def,s,d:d.split(","),s2}});
+const BY=Object.fromEntries(WORDS.map(w=>[w.en,w]));
+const disp=w=>DISP[w]||w;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const some=(a,n)=>shuf(a).slice(0,n);
+const mark=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<u>$1</u>").replace(/___/g,'<span class="bl"></span>');
+const rich=s=>esc(s).replace(/[A-Za-z][A-Za-z'’ .\/?]*[A-Za-z?]|\b[A-Za-z]\b/g,m=>`<bdi>${m}</bdi>`);
+
+/* saved progress */
+const KEY="arbel-english-exam-jan27",G={stars:{},w:{},hard:{},right:0,streak:0,last:"",best:0};
+try{Object.assign(G,JSON.parse(localStorage.getItem(KEY))||{})}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(_){}};
+const day=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+function score(ok,w){
+  if(ok){G.right++;const t=new Date(),y=new Date();y.setDate(y.getDate()-1);if(G.last!==day(t)){G.streak=G.last===day(y)?G.streak+1:1;G.last=day(t)}}
+  if(w){G.w[w]=Math.max(0,Math.min(3,(G.w[w]||0)+(ok?1:-1)));if(!ok)G.hard[w]=1;else if(G.w[w]>=2)delete G.hard[w]}
+  save()}
+const known=()=>WORDS.filter(w=>G.w[w.en]>=2).length;
+const setStars=(k,n)=>{if(n>(G.stars[k]||0)){G.stars[k]=n;save()}};
+const starsFor=p=>p>=.9?3:p>=.7?2:p>=.4?1:0;
+const stars=n=>`<span class="st" role="img" aria-label="${n||0} מתוך 3 כוכבים">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?"on":""}"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.200l1.4-7L2 9.400l7-.8z"/></svg>`).join("")}</span>`;
+
+/* the stage picture */
+function scene(seats){
+  const face=(x,y,sk,hair,eyes)=>`<circle cx="${x}" cy="${y}" r="21" fill="${sk}"/>${hair}${eyes||`<circle cx="${x-7}" cy="${y+1}" r="2.5" fill="#2a0a14"/><circle cx="${x+7}" cy="${y+1}" r="2.5" fill="#2a0a14"/>`}`;
+  const leg=(x,c)=>`<path d="M${x-9} 268v46M${x+9} 268v46" stroke="${c}" stroke-width="12" stroke-linecap="round"/><path d="M${x-16} 318h12M${x+4} 318h12" stroke="#2a0a14" stroke-width="8" stroke-linecap="round"/>`;
+  const arm=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const name=(x,t,y=346)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Assistant,sans-serif" font-weight="800" font-size="19" fill="#2a0a14">${t}</text>`;
+  const H=seats?470:362;let aud="";
+  if(seats){const k=known(),cols=["#ffd43b","#19b5a5","#ff8f6b","#fff","#ffb3c6"];
+    aud=`<rect y="362" width="800" height="108" fill="#4a0618"/>`;
+    WORDS.forEach((_,i)=>{const r=i/29|0,c=i%29,x=20+c*27+(r%2?6:0),y=386+r*31,on=i<k;aud+=`<circle cx="${x}" cy="${y}" r="9" fill="${on?cols[(i*7)%5]:"#6b1229"}"/><path d="M${x-11} ${y+20}q0-11 11-11t11 11z" fill="${on?cols[(i*3+1)%5]:"#6b1229"}"/>`})}
+  return `<svg viewBox="0 0 800 ${H}" direction="ltr" role="img" aria-label="במה: Maya שרה, Ben מנגן בגיטרה, Tom מלהטט בכדורים, הכלב Rex ישן ו־Ms. Gold כותבת">
+<rect width="800" height="${H}" fill="#0f6e69"/><g class="spot"><path d="M400-40L120 300H420z" fill="#fff" opacity=".13"/><path d="M400-40L400 300H690z" fill="#fff" opacity=".1"/></g>
+<rect y="282" width="800" height="80" fill="#f2b56b"/><path d="M0 283h800" stroke="#c98336" stroke-width="4"/>
+<path d="M0 0h800v34q-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0-40 34-80 0z" fill="#e8315e"/>
+<path d="M0 0h72q4 160-26 290H0zM800 0h-72q-4 160 26 290h46z" fill="#e8315e"/><path d="M22 20v262M46 30q2 120-10 250M778 20v262M754 30q-2 120 10 250" stroke="#a80d35" stroke-width="5" fill="none"/>
+${/* Maya */""}<path d="M133 156q0-34 32-34t32 34v44h-64z" fill="#4b2413"/>${leg(165,"#e9b48e")}<path d="M150 186h30l24 86h-78z" fill="#ffd43b"/>${arm("M152 196l-18 22 26-24","#e9b48e")}${arm("M180 196l22 32","#e9b48e")}${face(165,152,"#e9b48e",`<path d="M143 150q2-28 24-26 20 0 20 26-14-14-26-14-10 0-18 14z" fill="#4b2413"/>`)}<ellipse cx="165" cy="163" rx="5" ry="6" fill="#8a1230"/><path d="M160 192l4-16" stroke="#333" stroke-width="6"/><circle cx="164" cy="174" r="6" fill="#555"/>
+<path d="M212 130v-26l14-4v24" stroke="#fff" stroke-width="4" fill="none"/><circle cx="207" cy="131" r="6" fill="#fff"/><circle cx="221" cy="126" r="6" fill="#fff"/>${name(165,"Maya")}
+${/* Ben */""}${leg(315,"#27406b")}<rect x="294" y="184" width="42" height="90" rx="12" fill="#fff"/>${face(315,154,"#8d5a3b",`<path d="M293 152q-2-28 22-28t22 28q-8-12-22-12t-22 12z" fill="#1d1210"/>`)}<path d="M307 163q8 7 16 0" stroke="#2a0a14" stroke-width="3" fill="none"/><path d="M322 236l72-40" stroke="#5b2d10" stroke-width="9"/><path d="M386 192l16-9 6 11-16 9z" fill="#3c1c08"/><ellipse cx="318" cy="238" rx="25" ry="21" fill="#d9702b"/><ellipse cx="336" cy="228" rx="17" ry="15" fill="#d9702b"/><circle cx="326" cy="234" r="7" fill="#3c1c08"/>${arm("M297 196l-12 26 30 16","#8d5a3b")}${arm("M334 196l24 20 8-4","#8d5a3b")}${name(315,"Ben")}
+${/* Tom */""}${leg(465,"#4a0618")}<rect x="444" y="184" width="42" height="90" rx="12" fill="#19b5a5"/><path d="M444 204h42M444 226h42M444 248h42" stroke="#fff" stroke-width="7"/>${face(465,154,"#f6cfae",`<path d="M442 146h46l-6-8q-2-24-17-24t-17 24z" fill="#e8315e"/>`)}<path d="M457 163q8 7 16 0" stroke="#2a0a14" stroke-width="3" fill="none"/>${arm("M447 196l-26 14-8-24","#f6cfae")}${arm("M483 196l26 14 8-24","#f6cfae")}<circle class="ball" cx="412" cy="140" r="11" fill="#ffd43b"/><circle class="ball" style="animation-delay:-.5s" cx="465" cy="86" r="11" fill="#ff8f6b"/><circle class="ball" style="animation-delay:-.8s" cx="518" cy="136" r="11" fill="#fff"/>${name(465,"Tom")}
+${/* Rex */""}<ellipse cx="570" cy="306" rx="42" ry="19" fill="#8a4b22"/><path d="M608 302q18-4 14-20" stroke="#8a4b22" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="536" cy="308" rx="20" ry="15" fill="#a45d2e"/><path d="M542 296q14 0 12 20-12 2-12-20z" fill="#5b2d10"/><circle cx="518" cy="309" r="4" fill="#2a0a14"/><path d="M526 304q5 4 9 0" stroke="#2a0a14" stroke-width="2.5" fill="none"/><text x="528" y="284" font-family="Assistant,sans-serif" font-weight="800" font-size="20" fill="#fff">z z Z</text>${name(570,"Rex")}
+${/* Gold */""}<path d="M665 190q0-14 22-14t22 14v60h-44z" fill="#fff"/>${face(687,152,"#e9b48e",`<path d="M664 156q-4-34 23-34t23 34q-6-16-23-16t-23 16z" fill="#c9c9c9"/><circle cx="687" cy="120" r="10" fill="#c9c9c9"/>`,`<circle cx="679" cy="154" r="6" fill="none" stroke="#2a0a14" stroke-width="2.5"/><circle cx="695" cy="154" r="6" fill="none" stroke="#2a0a14" stroke-width="2.5"/>`)}<rect x="632" y="240" width="110" height="80" rx="6" fill="#4a0618"/><rect x="624" y="232" width="126" height="13" rx="5" fill="#ffd43b"/><path d="M650 222h30l4 10h-38z" fill="#fff"/>${arm("M668 192l-14 24 12 4","#e9b48e")}<path d="M664 224l10-22" stroke="#e8315e" stroke-width="5"/>${arm("M706 192l12 32","#e9b48e")}${name(687,"Ms. Gold",346)}
+${aud}</svg>`}
+
+/* ---------- question makers ---------- */
+const conflict=(a,b)=>a===b||CONF.some(c=>c.includes(a)&&c.includes(b));
+const others=(w,n)=>{const r=[];for(const x of shuf(WORDS))if(r.length<n&&!conflict(x.en,w.en)&&!r.some(y=>conflict(x.en,y.en)))r.push(x);return r};
+const mc=(ask,q,right,wrong,x={})=>{const o=shuf([right,...wrong]);return{k:"mc",ask,q,o,a:o.indexOf(right),...x}};
+const NSET=7,setOf=i=>{const z=Math.ceil(WORDS.length/NSET);return WORDS.slice(i*z,i*z+z)};
+const pool=s=>s==="all"?WORDS:s==="hard"?WORDS.filter(w=>G.hard[w.en]):setOf(+s);
+const mkMean=(w,r=Math.random()<.5)=>r?mc("מה הפירוש?",disp(w.en),w.he,others(w,3).map(x=>x.he),{w:w.en,big:1,why:w.s2}):mc("איך אומרים באנגלית?",w.he,disp(w.en),others(w,3).map(x=>disp(x.en)),{w:w.en,big:1,why:w.s2});
+const mkDef=w=>mc("לאיזו מילה מתאים ההסבר?",w.def,disp(w.en),others(w,3).map(x=>disp(x.en)),{w:w.en,why:`${disp(w.en)} = ${w.he}`});
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const mkSen=w=>{const c=/^[A-Z]/.test(w.d[0])&&!/^I /.test(w.d[0]);return mc("איזו מילה חסרה?",w.s,c?cap(w.en):w.en,w.d,{w:w.en,why:`${disp(w.en)} = ${w.he}`})};
+const mkTiles=(ask,q,ans,extra=[],x={})=>({k:"ti",ask,q,ans,tiles:shuf([...ans.split(" "),...extra]),...x});
+const mkBuild=w=>mkTiles("מסדרים את המילים למשפט",`${disp(w.en)} = ${w.he}`,w.s2,[],{w:w.en});
+const ty=(ask,q,ans,x={})=>({k:"ty",ask,q,ans,...x});
+const dbl=new Set(ING.dbl.split(" "));
+const ing=v=>dbl.has(v)?v+v.at(-1)+"ing":ING.ie.split(" ").includes(v)?v.slice(0,-2)+"ying":ING.e.split(" ").includes(v)?v.slice(0,-1)+"ing":v+"ing";
+const wayOf=v=>INGW[Object.keys(ING).find(k=>ING[k].split(" ").includes(v))];
+const noNote=s=>s.replace(/ \(.*\)$/,"");
+const PP={
+ ing:{t:"איות עם ing",d:"run ← running, make ← making",n:14,f:()=>[...some(ING.dbl.split(" "),5),...some(ING.e.split(" "),4),...some(ING.ie.split(" "),1),...some(ING.s.split(" "),4)].map(v=>ty("כותבים את הפועל עם ing",v,[ing(v)],{big:1,why:wayOf(v)}))},
+ pos:{t:"משפטי חיוב",d:"am / is / are + פועל עם ing",n:10,f:()=>some(POS,10).map(([s,v,a,b=[]])=>ty(`משלימים ב־Present Progressive עם הפועל ${v}`,s,[a,...b],{pp:1}))},
+ neg:{t:"משפטי שלילה",d:"isn't / aren't / am not",n:10,f:()=>some(NEG,10).map(([s,v,a])=>ty(`משלימים בשלילה: not / ${v}`,s,[a],{pp:1}))},
+ yn:{t:"שאלות כן / לא",d:"הופכים משפט לשאלה",n:10,f:()=>some(YN,10).map(([s,a])=>ty("הופכים את המשפט לשאלה",s,[a],{qq:1,why:"בשאלת כן / לא, am / is / are עובר להתחלה."}))},
+ short:{t:"תשובות קצרות",d:"Yes, she is. / No, they aren't.",n:10,f:()=>shuf(SHORT).map(([q,a,w])=>mc("בוחרים את התשובה הקצרה הנכונה",q,a,w,{why:"עונים עם אותו be שבשאלה, בלי do / does ובלי הפועל."}))},
+ whi:{t:"שאלות Wh על מידע",d:"What, Where, Why, How, Who",n:10,f:()=>some(WHI,10).map(([s,a])=>ty("כותבים שאלה על החלק המסומן",s,a,{qq:1,why:"הסדר: מילת שאלה, am / is / are, נושא, פועל עם ing."}))},
+ whs:{t:"שאלות Wh על הנושא",d:"Who is singing? What is ringing?",n:10,f:()=>some(WHS,10).map(([s,a])=>ty("כותבים שאלה על הנושא המסומן",s,a,{qq:1,why:"Who / What מחליפים את הנושא, ואחריהם תמיד בא is, גם אם התשובה ברבים."}))},
+ whm:{t:"מידע או נושא?",d:"בוחרים איזו שאלה מתאימה",n:10,f:()=>shuf(WHM).map(([s,a,w])=>mc("איזו שאלה מתאימה לחלק המסומן?",s,a,w,{why:"אם מסומן הנושא: Who is + פועל עם ing. אם מסומן מידע אחר: מילת שאלה, be, נושא, פועל."}))},
+ bld:{t:"בונים שאלות",d:"מסדרים מילים, מילה אחת מיותרת",n:10,f:()=>some([...YN.map(x=>[x[0],x[1],x[0]]),...WHI.map(x=>[x[0],x[1][0]]),...WHS.map(x=>[x[0],x[1][0]])],10).map(([s,a])=>mkTiles("בונים שאלה שזאת התשובה שלה. מילה אחת מיותרת!",s,a,[some(["do","does"],1)[0]],{why:"ב־Present Progressive אין do / does."}))},
+ fix:{t:"מתקנים טעויות",d:"בכל משפט יש טעות אחת",n:10,f:()=>some(FIX,10).map(([b,a,w])=>ty("יש כאן טעות אחת. מתקנים אותה",b,[a],{pre:b,why:w}))},
+ pic:{t:"מה קורה בתמונה?",d:"עונים לפי הציור של הבמה",n:12,f:()=>shuf(SCENE).map(([q,a,w])=>mc("מסתכלים בתמונה ועונים",q,a,w,{pic:1}))}};
+const ACT={cards:["כרטיסיות","לומדים את המילים לפני שמתרגלים"],mean:["מה הפירוש?","מאנגלית לעברית ולהפך"],match:["זוגות","מחברים מילה לתרגום"],def:["הסבר באנגלית","קוראים הסבר ומוצאים את המילה"],sen:["משלימים משפט","איזו מילה חסרה?"],build:["בונים משפט","מסדרים מילים למשפט"],write:["כותבים לבד","מסבירים באנגלית וכותבים משפט"]};
+const setName=s=>s==="all"?"כל המילים":s==="hard"?"המילים שלי לחזרה":`קבוצה ${+s+1}`;
+
+/* ---------- answer checking ---------- */
+const norm=s=>(" "+s.toLowerCase().replace(/[’‘`´]/g,"'")+" ").replace(/\b(is|are)n'?t\b/g,"$1 not").replace(/\bim\b/g,"i am").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'s\b/g," is").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+function hint(v,it){const n=norm(v).split(" "),a=norm(it.ans[0]).split(" "),be=["am","is","are"],nb=n.find(x=>be.includes(x)),ab=a.find(x=>be.includes(x)),ai=a.find(x=>/ing$/.test(x)&&x!=="ing"&&x!=="ring");
+  if(it.pre||!(it.pp||it.qq))return"";
+  if(n.some(x=>/^(do|does|don't|doesn't)$/.test(x)))return"ב־Present Progressive לא משתמשים ב־do / does.";
+  if(!nb)return"חסר am / is / are.";
+  if(nb!==ab)return`כאן צריך ${ab} ולא ${nb}.`;
+  if(a.includes("not")&&!n.includes("not"))return"המשפט בשלילה, אז צריך not.";
+  if(ai&&!n.includes(ai))return n.some(x=>/ing$/.test(x))?`לבדוק את האיות או את הפועל: ${ai}`:"הפועל צריך סיומת ing.";
+  if(it.qq&&n[0]!==a[0])return`השאלה מתחילה ב־${cap(a[0])}.`;
+  if(it.qq&&[...n].sort().join()===[...a].sort().join())return"כל המילים נכונות, רק הסדר שונה.";
+  return""}
+const right=(it,v)=>it.k==="mc"?v===it.a:it.k==="ty"?it.ans.some(a=>norm(a)===norm(v)):v.map(i=>it.tiles[i]).join(" ")===it.ans;
+const answerOf=it=>it.k==="mc"?it.o[it.a]:it.k==="ty"?it.ans[0]:it.ans;
+
+/* ---------- state and launching ---------- */
+let S={v:"home",set:"0"},timer=null;
+const PLAN=["v:cards:0","v:mean:0","p:pic","p:ing","v:sen:0","p:pos","r:0","v:cards:1","v:mean:1","p:neg","v:def:1","p:yn","v:cards:2","v:mean:2","p:short","r:1","v:sen:2","p:whi","v:cards:3","v:mean:3","p:whs","v:def:3","p:whm","r:2","v:cards:4","v:mean:4","p:bld","v:sen:4","v:cards:5","v:mean:5","p:fix","r:3","v:def:5","v:cards:6","v:mean:6","v:sen:6","r:4","v:write:all","x:0","x:1"];
+const TX=TEXTS.filter(t=>!t.x),EX=TEXTS.filter(t=>t.x);
+function title(k){const[a,b,c]=k.split(":");return a==="v"?`${ACT[b][0]} · ${setName(c)}`:a==="p"?PP[b].t:a==="r"?`קריאה: ${TX[b].t}`:a==="x"?`מבחן לדוגמה ${+b+1}`:"משחק מהירות"}
+function go(v){clearInterval(timer);S={v,set:S.set};draw();scrollTo(0,0)}
+function launch(k){clearInterval(timer);const[a,b,c]=k.split(":"),base={k,set:a==="v"?c:S.set};
+  if(a==="p")S={...base,v:"run",run:newRun(PP[b].f())};
+  else if(a==="r")S={...base,v:"sheet",sh:{txt:TEXTS.indexOf(TX[b]),qs:TX[b].q.map(toQ),ans:{},self:{}}};
+  else if(a==="x"){const w=shuf(WORDS),t=EX[b];const pick=(k,n)=>some(PP[k].f(),n);
+    S={...base,v:"sheet",sh:{exam:1,txt:TEXTS.indexOf(t),ans:{},self:{},qs:[...t.q.map(toQ),
+      ...w.slice(0,4).map((x,i)=>({...mkMean(x,i<3),sec:i?0:"אוצר מילים"})),...w.slice(4,7).map(mkDef),...w.slice(7,12).map(mkSen),
+      ...[...pick("pos",3),...pick("neg",3),...pick("yn",2),...pick("whi",2),...pick("whs",2),...pick("fix",2)].map((x,i)=>({...x,sec:i?0:"Present Progressive"}))]}}}
+  else if(a==="s"){S={...base,v:"speed",sp:{n:0,t:60,on:1}};speedQ();timer=setInterval(()=>{S.sp.t--;const e=$("tm");if(e){e.style.width=S.sp.t/60*100+"%";$("ts").textContent=S.sp.t}if(S.sp.t<=0){clearInterval(timer);S.sp.on=0;S.sp.rec=S.sp.n>G.best;if(S.sp.rec){G.best=S.sp.n;save()}draw()}},1000)}
+  else{const p=pool(c),many=c==="all"||p.length>15?some(p,15):shuf(p);
+    if(!p.length)return;
+    if(b==="cards")S={...base,v:"cards",c:{q:many.map(w=>w.en),n:many.length,f:0}};
+    else if(b==="match")S={...base,v:"match",mt:{q:many.map(w=>w.en),bad:0,n:many.length}},dealMatch();
+    else if(b==="write")S={...base,v:"write",wr:{q:some(p,6).flatMap((w,i)=>[[w.en,i%2?"s":"d"]]),i:0,val:"",show:0}};
+    else S={...base,v:"run",run:newRun(many.map(x=>({mean:mkMean,def:mkDef,sen:mkSen,build:mkBuild})[b](x)).slice(0,b==="build"?8:15))}}
+  draw();scrollTo(0,0)}
+const toQ=([k,q,a,w])=>k==="mc"?(w.length===1?{k,q,o:["True","False"],a:a==="True"?0:1}:mc("",q,a,w)):{k,q,a};
+const newRun=items=>({q:items.map(it=>({it})),n:items.length,pos:0,first:0,combo:0,miss:[],st:"ask",val:"",sel:[]});
+function dealMatch(){const m=S.mt,b=[];while(m.q.length&&b.length<6){const i=m.q.findIndex(x=>!b.some(y=>conflict(x,y)));b.push(m.q.splice(i<0?0:i,1)[0])}m.l=shuf(b);m.r=shuf(b);m.done=[];m.s=null;m.x=null}
+function speedQ(){const w=some(WORDS,1)[0];S.sp.q=mkMean(w,true);S.sp.q.o=S.sp.q.o.filter((_,i)=>i===S.sp.q.a||i!==(S.sp.q.a+1)%4);S.sp.q.a=S.sp.q.o.indexOf(w.he)}
+
+/* ---------- views ---------- */
+const TABS=[["home","בית"],["voc","מילים"],["pp","Present Progressive"],["read","קריאה"],["exam","מבחן"]];
+const tabOf=()=>S.k?{v:"voc",p:"pp",r:"read",x:"exam",s:"voc"}[S.k[0]]:S.v;
+const row=(k,t,d)=>`<button class="m" data-go="${k}"><span><b>${rich(t)}</b><small>${rich(d)}</small></span>${stars(G.stars[k])}</button>`;
+const next=()=>PLAN.find(k=>!(G.stars[k]>=2))||"s";
+const opts=(it,val,done,at)=>`<div class="opts">${it.o.map((o,i)=>`<button ${at}="${i}" dir="auto" ${done?"disabled":""} aria-pressed="${val===i}" class="${done?(i===it.a?"r":i===val?"x":""):""}">${esc(o)}</button>`).join("")}</div>`;
+const V={
+home(){const h=Object.keys(G.hard).length;return`
+<section><h2>מה במבחן?</h2><p class="sub">שלושה חלקים. מומלץ לעשות כל יום משימה אחת מכל חלק, 15 עד 20 דקות.</p><div class="list">
+<button class="m" data-v="voc"><span><b>85 מילים</b><small>פירוש, הסבר באנגלית ושימוש במשפט. בלי איות!</small></span></button>
+<button class="m" data-v="pp"><span><b><bdi>Present Progressive</bdi></b><small>חיוב, שלילה, שאלות כן / לא ושאלות Wh</small></span></button>
+<button class="m" data-v="read"><span><b>הבנת הנקרא</b><small>5 קטעים שלא ראית עם שאלות</small></span></button></div></section>
+<section><h2>יש רק כמה דקות?</h2><div class="list">
+<button class="m" data-go="s"><span><b>משחק מהירות</b><small>כמה מילים ב־60 שניות? השיא שלך: ${G.best}</small></span></button>
+${h?`<button class="m" data-go="v:mean:hard"><span><b>המילים שלי לחזרה</b><small>${h} מילים שהיו בהן טעויות</small></span></button>`:""}
+<button class="m" data-go="v:match:all"><span><b>זוגות</b><small>מחברים מילה לתרגום</small></span></button></div></section>`},
+voc(){const s=S.set,h=Object.keys(G.hard).length;return`<section><h2>אוצר מילים</h2><p class="sub">בוחרים קבוצה, מתחילים בכרטיסיות וממשיכים למשחקים. ${known()} מתוך ${WORDS.length} מילים כבר בפנים.</p>
+<div class="chips">${[..."0123456","all",...(h?["hard"]:[])].map(x=>`<button data-set="${x}" aria-pressed="${x===s}">${x==="hard"?`לחזרה (${h})`:setName(x)}</button>`).join("")}</div>
+<div class="list">${Object.entries(ACT).map(([k,[t,d]])=>row(`v:${k}:${s}`,t,d)).join("")}<button class="m" data-go="s"><span><b>משחק מהירות</b><small>60 שניות, כל המילים. שיא: ${G.best}</small></span></button></div></section>
+<section><h3>המילים ב${s==="hard"?"רשימת החזרה":s==="all"?"כל הקבוצות":"קבוצה הזאת"}</h3><ul class="wl" style="margin-top:12px">${pool(s).map(w=>`<li><b class="en">${esc(disp(w.en))}</b><span>${esc(w.he)}</span></li>`).join("")}</ul></section>`},
+pp(){return`<section><h2>Present Progressive</h2><p class="sub">מה קורה ממש עכשיו. 11 משימות, והשאלות מתחלפות בכל פעם.</p><div class="list">${Object.entries(PP).map(([k,p])=>row("p:"+k,p.t,p.d)).join("")}</div></section>
+<section><h2 style="margin-bottom:16px">הכללים בקצרה</h2><div class="rules">
+<div><h3>חיוב</h3><p>נושא, אחריו am / is / are, ואז פועל עם ing.</p><p class="en">I <i>am</i> read<i>ing</i>.<br>She <i>is</i> read<i>ing</i>.<br>They <i>are</i> read<i>ing</i>.</p></div>
+<div><h3>שלילה</h3><p>מוסיפים not אחרי be.</p><p class="en">I <i>am not</i> sleeping.<br>He <i>isn't</i> sleeping.<br>We <i>aren't</i> sleeping.</p></div>
+<div><h3>שאלות כן / לא</h3><p>be עובר להתחלה.</p><p class="en"><i>Is</i> he eating? Yes, he is.<br><i>Are</i> they eating? No, they aren't.</p></div>
+<div><h3>שאלת מידע</h3><p>מילת שאלה, be, נושא, פועל.</p><p class="en"><i>What is</i> Dana reading?<br><i>Where are</i> they going?</p></div>
+<div><h3>שאלה על הנושא</h3><p>Who או What במקום הנושא, ואחריהם is.</p><p class="en"><i>Who is</i> reading a book?<br><i>What is</i> ringing?</p></div>
+<div><h3>איות</h3><p>רוב הפעלים: פשוט מוסיפים ing.</p><p class="en">make → mak<i>ing</i><br>run → run<i>ning</i><br>lie → l<i>ying</i></p></div>
+<div><h3>מילות רמז</h3><p>כשרואים אותן, חושבים Present Progressive.</p><p class="en">now, right now, at the moment, today, Look!, Listen!</p></div></div></section>`},
+read(){return`<section><h2>הבנת הנקרא</h2><p class="sub">קודם קוראים את השאלות, אחר כך את הקטע. לחיצה על מילה עם קו מנוקד מראה את הפירוש.</p><div class="list">${TX.map((t,i)=>row("r:"+i,t.t,`${t.he}, ${t.q.length} שאלות`)).join("")}</div></section>`},
+exam(){return`<section><h2>מבחן לדוגמה</h2><p class="sub">32 שאלות: קטע קריאה חדש, 12 שאלות אוצר מילים ו־14 שאלות Present Progressive. בלי עזרה ובלי פירושים, כמו במבחן. כדאי לשמור לסוף. המילים והדקדוק מתחלפים בכל פעם.</p><div class="list">${EX.map((t,i)=>row("x:"+i,`מבחן ${i+1}`,"בערך 40 דקות")).join("")}</div></section>`},
+run(){const R=S.run;if(R.pos>=R.q.length)return endView(R.first/R.n,`${R.first} מתוך ${R.n} נכונות בפעם הראשונה`,R.miss);
+  const{it,again}=R.q[R.pos],d=R.st==="done",ok=d&&R.ok;
+  let body=it.k==="mc"?opts(it,R.val,d,"data-o"):it.k==="ty"?`<form id="f"><input id="ans" aria-label="התשובה" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(R.val)}" ${d?"readonly":""}>${d?"":`<div class="row" style="margin-top:12px"><button class="btn">בדיקה</button></div>`}</form>`
+   :`<div class="tiles a" aria-label="המשפט שלך">${R.sel.map((t,i)=>`<button data-un="${i}" ${d?"disabled style='opacity:1'":""}>${esc(it.tiles[t])}</button>`).join("")}</div>${d?"":`<div class="tiles">${it.tiles.map((t,i)=>`<button data-t="${i}" ${R.sel.includes(i)?"disabled":""}>${esc(t)}</button>`).join("")}</div><button class="btn" data-a="tcheck" ${R.sel.length?"":"disabled"}>בדיקה</button>`}`;
+  return head(R.pos/R.q.length,`${again?"עוד ניסיון":`שאלה ${R.pos+1} מתוך ${R.q.length}`}${R.combo>2?` · ${R.combo} ברצף!`:""}`)+`${it.pic?`<div class="scene">${scene()}</div>`:""}<div class="box"><p class="sub" style="margin:0">${rich(it.ask)}</p><p class="q ${it.big?"big":""}" dir="auto">${mark(it.q)}</p>${body}
+  ${d?`<div class="fb ${ok?"r":"x"}"><b>${ok?R.pr:"כמעט!"}</b>${ok?"":`<p>התשובה: <b><bdi>${esc(answerOf(it))}</bdi></b></p>${R.h?`<p>${rich(R.h)}</p>`:""}`}${it.why&&(!ok||it.w)?`<p dir="auto">${/[א-ת]/.test(it.why)?rich(it.why):esc(it.why)}</p>`:""}</div><button class="btn" id="nx" data-a="next">הלאה</button>`:""}</div>`},
+cards(){const c=S.c;if(!c.q.length)return endView(1,"עברת על כל הכרטיסיות. עכשיו למשחקים!",[],`<button class="btn" data-go="v:mean:${S.set}">מה הפירוש?</button>`);
+  const w=BY[c.q[0]];return head(1-c.q.length/c.n,`נשארו ${c.q.length} כרטיסיות`)+`<div class="box"><button class="card ${c.f?"f":""}" data-a="flip">${c.f?`<b>${esc(w.he)}</b><span class="en" style="text-align:center">${esc(w.def)}</span><span class="en" style="text-align:center;font-weight:700">${esc(w.s2)}</span>`:`<b class="en" style="text-align:center">${esc(disp(w.en))}</b><span>לחיצה הופכת את הכרטיס</span>`}</button>
+  <div class="row" style="margin-top:14px"><button class="btn" data-a="know">ידעתי</button><button class="btn o" data-a="dont">עוד לא, תחזיר לי אותה</button>${say(c.f?w.s2:w.en)}</div></div>`},
+match(){const m=S.mt;if(m.done.length===m.l.length&&!m.q.length)return endView(1-m.bad/m.n,m.bad?`${m.bad} טעויות על ${m.n} זוגות`:"בלי אף טעות!",[]);
+  const b=(w,s)=>`<button data-m="${s}" data-w="${esc(w)}" dir="auto" ${m.done.includes(w)?"disabled":""} class="${m.s&&m.s[0]===s&&m.s[1]===w?"sel":""} ${m.x&&m.x[s]===w?"bad":""}">${esc(s==="l"?disp(w):BY[w].he)}</button>`;
+  return head(1-(m.q.length+m.l.length-m.done.length)/m.n,"לוחצים על מילה ואז על התרגום שלה")+`<div class="box match" dir="ltr">${m.l.map((w,i)=>b(w,"l")+b(m.r[i],"r")).join("")}</div>`},
+write(){const W=S.wr;if(W.i>=W.q.length)return endView(1,"כל הכבוד! הכתיבה היא החלק הכי קשה.",[]);const[w0,t]=W.q[W.i],w=BY[w0],n=W.val.trim(),wc=n.split(/\s+/).filter(Boolean).length;
+  const has=norm(n).includes(norm(w.en).replace(/e$/,""))||(w.en==="win"&&/won/i.test(n));
+  const chk=t==="s"?[[has,"המילה נמצאת במשפט"],[wc>=5,"יש לפחות 5 מילים"],[/^["']?[A-Z]/.test(n),"מתחיל באות גדולה"],[/[.!?]["']?$/.test(n),"נגמר בנקודה"]]:[[wc>=3,"יש לפחות 3 מילים"],[!has,"ההסבר לא משתמש במילה עצמה"]];
+  return head(W.i/W.q.length,`${W.i+1} מתוך ${W.q.length}`)+`<div class="box"><p class="sub" style="margin:0">${t==="s"?"כותבים משפט עם המילה":"מסבירים את המילה באנגלית"}</p><p class="q big" dir="auto">${esc(disp(w.en))}</p><p class="sub">${esc(w.he)}</p>
+  <textarea id="ans" aria-label="התשובה" ${W.show?"readonly":""} placeholder="${t==="s"?"Write a sentence...":"It is something that..."}">${esc(W.val)}</textarea>
+  ${W.show?`<div class="fb r">${chk.map(([o,x])=>`<p>${o?"✓":"✗"} ${x}</p>`).join("")}<p style="margin-top:10px">לדוגמה: <bdi><b>${esc(t==="s"?w.s2:w.def)}</b></bdi></p></div><p class="sub">משווים לדוגמה. התשובה לא חייבת להיות זהה, רק עם אותו רעיון.</p><button class="btn" data-a="wnext">הלאה</button>`:`<div class="row" style="margin-top:12px"><button class="btn" data-a="wshow">בדיקה</button></div>`}</div>`},
+speed(){const p=S.sp;if(!p.on)return`<div class="end box"><h2>${p.n} מילים בדקה!</h2><p class="sub" style="margin-inline:auto">${p.rec?"שיא חדש!":`השיא שלך: ${G.best}`}</p><div class="row"><button class="btn" data-go="s">עוד סיבוב</button><button class="btn o" data-v="voc">חזרה למילים</button></div></div>`;
+  return`<div class="box"><div class="row" style="justify-content:space-between"><b>נכונות: ${p.n}</b><b>נשארו <span id="ts">${p.t}</span> שניות</b></div><div class="prog"><i id="tm" style="width:${p.t/60*100}%"></i></div><p class="q big">${esc(p.q.q)}</p>${opts(p.q,null,0,"data-sp")}<p class="sub" style="margin-top:14px">${p.f?esc(p.f):""}</p></div>`},
+sheet(){const h=S.sh,t=TEXTS[h.txt];let n=0;
+  const wait=h.tap!=null;
+  const text=t.p.map(p=>`<p>${p.split("|").map(s=>{const i=n++;let c="s";if(wait)c+=" t";h.qs.forEach((q,j)=>{if(q.k!=="tap")return;if(h.ans[j]===i&&!h.done)c+=" sel";if(h.done&&s.trim().replace(/^"/,"").includes(q.a))c+=" ans"});return`<span class="${c}" data-s="${i}" ${wait?'tabindex="0" role="button"':""}>${h.exam||wait?esc(s.trim()):gloss(s.trim(),t.g)}</span>`}).join(" ")}</p>`).join("");
+  const res=h.done?sheetScore():null;
+  return`<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>${rich(title(S.k))}</h2><button class="btn o" data-v="${tabOf()}">חזרה</button></div>
+  <div class="read"><article class="text en" id="txt"><h3>${esc(t.t)}</h3>${text}${h.exam?"":say(t.p.join(" ").replace(/\|/g,""))}</article><div>
+  ${res?`<div class="fb ${res.p>=.7?"r":"x"}" id="res"><b>${h.exam?`ציון: ${Math.round(res.p*100)}`:`${res.g} מתוך ${res.m}`}</b><p>${res.wait?`נשאר לבדוק ${res.wait} תשובות פתוחות מול הדוגמה.`:res.p>=.9?"מעולה!":res.p>=.7?"יפה מאוד. כדאי לקרוא את ההסברים על הטעויות.":"ההסברים מופיעים ליד כל שאלה. אחר כך כדאי לנסות שוב."}</p></div>`:""}
+  ${h.qs.map((q,i)=>sq(q,i,h)).join("")}
+  <div class="row">${h.done?`<button class="btn" data-go="${S.k}">לנסות שוב</button>`:`<button class="btn" data-a="submit">בדיקת כל התשובות</button>`}<button class="btn o" data-a="totext">לקטע</button></div></div></div>`}
+};
+function sq(q,i,h){const v=h.ans[i],d=h.done,ok=d&&sOk(q,i);
+  const he=q.k==="mc"||q.k==="ty"?q.ask:"";
+  return`${q.sec?`<h2 style="margin:26px 0 10px">${rich(q.sec)}</h2>`:""}<div class="sq" id="q${i}">${he?`<p>${i+1}. ${rich(he)}</p>`:""}${`<p dir="auto" class="en" style="font-weight:700;margin-bottom:10px;${/[א-ת]/.test(q.q)&&!/[a-z]/i.test(q.q)?"direction:rtl;text-align:right":""}">${he?"":i+1+". "}${mark(q.q)}</p>`}
+  ${q.k==="mc"?opts(q,v,d,`data-q="${i}" data-qo`):q.k==="ty"?`<input data-in="${i}" id="in${i}" aria-label="תשובה ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${d?"readonly":""} value="${esc(v??q.pre??"")}">`:q.k==="open"?`<textarea data-in="${i}" id="in${i}" aria-label="תשובה ${i+1}" ${d?"readonly":""}>${esc(v||"")}</textarea>`
+  :d?"":`<button class="btn o" data-tap="${i}">${h.tap===i?"עכשיו לוחצים על משפט בקטע":v!=null?"נבחר משפט. להחליף?":"לבחור משפט בקטע"}</button>`}
+  ${!d?"":q.k==="open"?`<div class="fb r"><p>תשובה לדוגמה: <bdi>${esc(q.a)}</bdi></p><p style="margin:8px 0">איך התשובה שלך?</p><div class="chips" style="margin:0">${[[1,"טובה"],[.5,"חלקית"],[0,"לא נכונה"]].map(([n,t])=>`<button data-self="${i}" data-n="${n}" aria-pressed="${h.self[i]===n}">${t}</button>`).join("")}</div></div>`
+  :`<div class="fb ${ok?"r":"x"}" style="margin:10px 0 0"><b>${ok?"נכון!":q.k==="tap"?"המשפט הנכון מסומן בקטע":"לא נכון"}</b>${!ok&&q.k!=="tap"?`<p>התשובה: <b><bdi>${esc(answerOf(q))}</bdi></b></p>${q.k==="ty"&&v?`<p>${rich(hint(v,q))}</p>`:""}${q.why?`<p dir="auto">${/[א-ת]/.test(q.why)?rich(q.why):esc(q.why)}</p>`:""}`:""}</div>`}</div>`}
+const sents=t=>t.p.flatMap(p=>p.split("|").map(s=>s.trim()));
+const sOk=(q,i)=>{const h=S.sh,v=h.ans[i];return v==null||v===""?false:q.k==="tap"?sents(TEXTS[h.txt])[v].replace(/^"/,"").includes(q.a):q.k==="open"?false:right(q,v)};
+function sheetScore(){const h=S.sh;let g=0,wait=0;h.qs.forEach((q,i)=>{if(q.k==="open"){if(h.self[i]==null)wait++;else g+=h.self[i]}else if(sOk(q,i))g++});const m=h.qs.length;const p=g/m;if(!wait)setStars(S.k,starsFor(p));return{g,m,p,wait}}
+function gloss(s,g){const all={...g};for(const w of WORDS)if(w.en.length>3)all[w.en]=w.he;const ks=Object.keys(all).sort((a,b)=>b.length-a.length);
+  return esc(s).replace(new RegExp(`\\b(${ks.join("|")})\\b`,"gi"),m=>{const k=ks.find(x=>x.toLowerCase()===m.toLowerCase());return`<span class="g" data-g="${esc(k+" = "+all[k])}">${m}</span>`})}
+const say=t=>"speechSynthesis"in window?`<button class="btn o" data-say="${esc(t)}" style="margin-top:12px">השמעה</button>`:"";
+const head=(p,t)=>`<div class="box"><div class="row" style="justify-content:space-between"><b>${rich(title(S.k))}</b><button class="btn o" style="min-height:44px" data-v="${tabOf()}">יציאה</button></div><div class="prog"><i style="width:${p*100}%"></i></div><p class="sub" style="margin:0 0 10px">${t}</p></div>`;
+function endView(p,t,miss,extra=""){const n=starsFor(p);setStars(S.k,n);const nx=next();return`<div class="end box">${stars(n)}<h2>${n===3?"איזו הופעה!":n===2?"יפה מאוד!":"עוד סיבוב וזה שם"}</h2><p class="sub" style="margin-inline:auto">${t}</p><div class="row">${extra||(nx!==S.k?`<button class="btn" data-go="${nx}">המשימה הבאה: ${rich(title(nx))}</button>`:"")}<button class="btn o" data-go="${S.k}">שוב</button><button class="btn o" data-v="${tabOf()}">לרשימה</button></div>
+  ${miss.length?`<div class="miss"><h3>כדאי לזכור</h3><ul>${miss.map(m=>`<li dir="auto"><bdi>${mark(m.q)}</bdi><br><b><bdi>${esc(answerOf(m))}</bdi></b></li>`).join("")}</ul></div>`:""}</div>`}
+function draw(){
+  $("nav").innerHTML=TABS.map(([k,t])=>`<button data-v="${k}" aria-current="${tabOf()===k}">${t}</button>`).join("");
+  const nx=next();
+  $("top").innerHTML=S.v!=="home"?"":`<div class="hero"><div class="w"><div>${scene(1)}</div><div><h1>היי ארבל, הבמה שלך</h1><p>כל מילה חדשה שלמדת מביאה עוד צופה לאולם. אפשר למלא אותו עד המבחן?</p><button class="btn y" data-go="${nx}">${G.right?"להמשיך":"להתחיל"}: ${rich(title(nx))}</button><div class="stat"><span><b>${known()}/${WORDS.length}</b>צופים באולם</span><span><b>${Object.values(G.stars).reduce((a,b)=>a+b,0)}</b>כוכבים</span><span><b>${G.streak}</b>ימים ברצף</span></div></div></div></div>`;
+  $("view").innerHTML=V[S.v]();
+  const a=$("ans");if(S.v==="run"&&a&&!a.readOnly)a.focus({preventScroll:true});
+  const nb=$("nx");if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest"})}}
+const PR=["נכון!","בול!","מצוין!","יפה!","ככה זה אלופים!"];
+function answer(v){const R=S.run,o=R.q[R.pos],it=o.it;if(R.st==="done")return;R.val=v;R.ok=right(it,v);R.st="done";R.h=!R.ok&&it.k==="ty"?hint(v,it):"";R.pr=some(PR,1)[0];
+  if(!o.again||R.ok)score(R.ok,it.w);
+  if(R.ok){R.combo++;if(!o.again)R.first++}else{R.combo=0;if(!o.again)R.miss.push(it);R.q.push({it,again:1})}draw()}
+function nextQ(){const R=S.run;R.pos++;R.st="ask";R.val=R.q[R.pos]?.it.pre||"";R.sel=[];draw();scrollTo(0,0)}
+function toast(t){$("toast").innerHTML=t?`<div class="toast" dir="auto">${rich(t)}</div>`:"";clearTimeout(toast.t);if(t)toast.t=setTimeout(()=>toast(""),3000)}
+const A={next:nextQ,flip(){S.c.f^=1;draw()},
+ know(){S.c.q.shift();S.c.f=0;draw()},dont(){S.c.q.push(S.c.q.shift());S.c.f=0;draw()},
+ tcheck(){answer(S.run.sel)},wshow(){if(!S.wr.val.trim())return toast("קודם כותבים משהו, גם אם לא בטוחים");S.wr.show=1;draw()},wnext(){Object.assign(S.wr,{i:S.wr.i+1,val:"",show:0});draw()},
+ submit(){const h=S.sh,m=h.qs.findIndex((q,i)=>h.ans[i]==null||h.ans[i]==="");if(m>=0&&!h.warn){h.warn=1;toast(`שאלה ${m+1} עוד ריקה. לחיצה נוספת בודקת בכל זאת.`);$("q"+m).scrollIntoView({block:"center"});return}
+  h.done=1;h.tap=null;h.qs.forEach((q,i)=>{if(q.k!=="open")score(sOk(q,i),q.w)});draw();$("res").scrollIntoView({block:"center"})},
+ totext(){$("txt").scrollTop=0;scrollTo(0,$("txt").offsetTop-60)}};
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".s.t");if(s)return tapped(s);
+  const g=e.target.closest("[data-g]");if(g)return toast(g.dataset.g);
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.v)go(d.v);else if(d.go)launch(d.go);else if(d.a)A[d.a]();else if(d.set){S.set=d.set;draw()}
+  else if(d.o)answer(+d.o);else if(d.t){S.run.sel.push(+d.t);draw()}else if(d.un){S.run.sel.splice(+d.un,1);draw()}
+  else if(d.say){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.say);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+  else if(d.sp){const p=S.sp,ok=+d.sp===p.q.a;score(ok,p.q.w);p.f=ok?"":`${p.q.q} = ${p.q.o[p.q.a]}`;if(ok)p.n++;speedQ();draw()}
+  else if(d.m){const m=S.mt;m.x=null;if(!m.s||m.s[0]===d.m)m.s=[d.m,d.w];else{const o=m.s[1];if(o===d.w){m.done.push(o);score(true,o);if(m.done.length===m.l.length&&m.q.length)dealMatch()}else{m.bad++;m.x={[m.s[0]]:o,[d.m]:d.w};score(false,d.m==="l"?d.w:o)}m.s=null}draw()}
+  else if(d.qo){S.sh.ans[+d.q]=+d.qo;draw()}else if(d.self){S.sh.self[+d.self]=+d.n;draw()}
+  else if(d.tap){S.sh.tap=+d.tap;draw();A.totext();toast("לוחצים על המשפט המתאים בקטע")}});
+function tapped(s){const h=S.sh,q=h.tap;h.ans[q]=+s.dataset.s;h.tap=null;draw();$("q"+q).scrollIntoView({block:"center"})}
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches?.(".s.t")){e.preventDefault();tapped(e.target)}});
+document.addEventListener("submit",e=>{e.preventDefault();const v=$("ans").value;if(v.trim())answer(v)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.in)S.sh.ans[+t.dataset.in]=t.value;else if(t.id==="ans"){if(S.v==="write")S.wr.val=t.value;else if(S.run)S.run.val=t.value}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:S.v==="speed"?{v:"home",set:S.set}:S}));
+const start=d=>{if(d?.S?.v&&V[d.S.v])S=d.S;draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
