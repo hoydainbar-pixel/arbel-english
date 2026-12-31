@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתמטיקה עם ארבל</title>
+<meta name="claude:search" content="Grade 7 math practice in Hebrew: short explanations and endless generated exercises on the coordinate plane, signed numbers, order of operations, powers and roots, angles, algebraic expressions and areas. The student moves on a live number line, answers on a built-in keypad, sees step-by-step solutions and collects stars. Cobalt blue and squared-notebook look, like a math workbook game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#141a3a,#eef0ff);--mut:light-dark(#4f5679,#b3badf);--blue:light-dark(#2340d9,#2a3fb8);--grid:light-dark(#dfe5fb,#1d2650);--card:light-dark(#fff,#182046);--line:light-dark(#c3ccf3,#36427c);--o:light-dark(#c93c00,#ff9a5c);--ok:light-dark(#0b6b4f,#6fe0b5);--okb:light-dark(#e2f7ee,#10392f);--badb:light-dark(#fff0e6,#41230f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding-inline:16px}
+header{background:var(--blue);color:#fff;padding-block:26px}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:28px;line-height:1.15;margin:0 0 12px}h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0 0 10px;max-width:62ch}
+button{font:700 17px Rubik,sans-serif;color:inherit;cursor:pointer;min-height:46px;border-radius:12px}
+button:focus-visible{outline:3px solid #ffb35c;outline-offset:2px}
+.m{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+#line{direction:ltr;margin:14px 0}#line svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.ctl div{display:flex;align-items:center;gap:8px}
+.ctl button{width:46px;background:#fff;color:#2340d9;border:0;font-size:24px;padding:0}
+.ctl .v{min-width:44px;text-align:center;font-size:24px}
+#eq{font-size:30px}
+main{padding-block:26px 60px}
+.go{background:var(--o);color:light-dark(#fff,#1b0d00);border:0;padding:12px 26px;font-size:19px}
+.alt{background:var(--card);border:2px solid var(--line);padding:8px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}
+.t{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;text-align:start;display:grid;gap:4px;font-weight:400}
+.t:hover{border-color:var(--blue)}.t span{color:var(--mut);font-size:16px}
+.st{color:var(--o);font-size:20px;letter-spacing:2px;font-weight:700}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,28px);max-width:720px;margin:0 auto 16px}
+.box ul{padding-inline-start:22px;margin:0 0 14px}.box li{margin-bottom:8px}
+.ex{background:var(--okb);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.warn{background:var(--badb);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.q{font-size:clamp(20px,5vw,26px);font-weight:500;line-height:1.45;margin-bottom:12px}
+.pic svg{display:block;margin:0 auto 12px;width:100%;max-width:300px;height:auto;direction:ltr}
+.pic text,#line text{font-family:Rubik,sans-serif}
+#out{direction:ltr;border:2px solid var(--blue);border-radius:12px;min-height:56px;font-size:30px;font-weight:700;text-align:center;line-height:52px;max-width:320px;margin:0 auto 10px;background:var(--bg)}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}
+.pad button{background:var(--bg);border:2px solid var(--line);font-size:22px;min-height:50px}
+.pad .go{grid-column:1/-1;background:var(--o);border:0;font-size:19px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--bg);border:2px solid var(--line);font-size:19px;min-height:58px;padding:6px}
+.fb{border-radius:12px;padding:14px 16px;margin-bottom:12px}.fb b.r{font-size:21px;display:block}
+.good{background:var(--okb)}.good .r{color:var(--ok)}.bad{background:var(--badb)}.bad .r{color:var(--o)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--blue)}
+.note{color:var(--mut);font-size:15px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="w" id="hero">
+<h1>מתמטיקה עם ארבל</h1>
+<p>שחק עם ציר המספרים: פלוס מתקדם ימינה, מינוס חוזר שמאלה.</p>
+<div id="line"></div>
+<div class="ctl"><div>מתחילים ב <button id="am" aria-label="הקטן התחלה">−</button><span class="v m" id="av"></span><button id="ap" aria-label="הגדל התחלה">+</button></div>
+<div>מוסיפים <button id="bm" aria-label="הקטן תוספת">−</button><span class="v m" id="bv"></span><button id="bp" aria-label="הגדל תוספת">+</button></div>
+<span class="m" id="eq" aria-live="polite"></span></div>
+</div></header>
+<main class="w" id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],nz=(a,b)=>{let x;do x=R(a,b);while(!x);return x};
+const n=x=>x<0?'−'+-x:''+x,p=x=>x<0?'('+n(x)+')':''+x,M=s=>`<bdi dir="ltr" class="m">${s}</bdi>`;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=(q,a,how,x={})=>({q,a,how,...x}), calc=(e,a,how)=>Q('כמה זה '+M(e)+'?',a,how,{e});
+/* drawings */
+const T=(x,y,s,c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="${c}">${s}</text>`;
+const L=(a,b,c,d,s='var(--ink)',w=2.5)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="שרטוט לשאלה">${b}</svg>`;
+const plane=(x,y)=>{let s='';for(let i=-5;i<=5;i++){const k=150+i*26;s+=L(k,20,k,280,'var(--line)',1)+L(20,k,280,k,'var(--line)',1);if(i)s+=`<g font-size="11">${T(k,163,n(i)).replace('"15"','"11"')}${T(139,150-i*26,n(i)).replace('"15"','"11"')}</g>`}
+ return S(300,300,s+L(14,150,286,150)+L(150,14,150,286)+T(292,140,'x')+T(162,10,'y')+`<circle cx="${150+x*26}" cy="${150-y*26}" r="7" fill="var(--o)"/>`)};
+const rays=(d,a,b,full)=>{const r=d*Math.PI/180,c=Math.cos(r),s=Math.sin(r),y=full?90:130,h=(d/2)*Math.PI/180,k=((180+d)/2)*Math.PI/180;
+ return S(300,full?180:150,L(15,y,285,y)+L(full?150-85*c/Math.max(s,.62):150,full?y+85*s/Math.max(s,.62):y,150+(full?85/Math.max(s,.62):110)*c,y-(full?85/Math.max(s,.62):110)*s,'var(--blue)')+T(150+52*Math.cos(h),y-34*Math.sin(h)-6,a)+(full?T(150-52*Math.cos(h),y+34*Math.sin(h)+6,b,'var(--o)'):T(150+52*Math.cos(k),y-34*Math.sin(k)-6,b,'var(--o)')))};
+const tri=(A,B,la,lb,lc)=>{const ta=Math.tan(A*Math.PI/180),tb=Math.tan(B*Math.PI/180);let h=1/(1/ta+1/tb),x=h/ta,k=Math.min(220/Math.max(1,x,1-x),150/h),x0=150-k/2,X=x0+x*k,y=180,Y=y-h*k,cx=(x0+x0+k+X)/3,cy=(y+y+Y)/3,f=(a,b,t)=>T(a+(cx-a)*.42,b+(cy-b)*.42,t,t=='?'?'var(--o)':undefined);
+ return S(300,200,`<path d="M${x0} ${y}L${x0+k} ${y}L${X} ${Y}Z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`+f(x0,y,la)+f(x0+k,y,lb)+f(X,Y,lc))};
+const deg=x=>x+'°';
+const names=['ראשון','שני','שלישי','רביעי'];
+/* topics: rules, worked example, common slip, question kinds */
+const TOP=[
+{id:'plane',t:'מערכת צירים',d:'לקרוא נקודות ולזהות רביעים',
+ say:[`נקודה כותבים כך: ${M('(x , y)')}. קודם הולכים על הציר השוכב (x), ואחר כך על הציר העומד (y).`,'ימינה ולמעלה זה חיובי. שמאלה ולמטה זה שלילי.','הרביעים מסתובבים נגד כיוון השעון: ראשון למעלה מימין, שני למעלה משמאל, שלישי למטה משמאל, רביעי למטה מימין.'],
+ ex:`הנקודה ${M('(−3 , 2)')}: מהאמצע 3 צעדים שמאלה, ואז 2 למעלה. היא ברביע השני.`,bad:`להתבלבל בסדר. ${M('(2 , −3)')} ו־${M('(−3 , 2)')} הן שתי נקודות שונות.`,
+ k:[()=>{let x=nz(-5,5),y;do y=nz(-5,5);while(Math.abs(x)==Math.abs(y));const f=(a,b)=>`(${n(a)} , ${n(b)})`;return Q('מהי הנקודה הכתומה?',f(x,y),`מהאמצע הולכים ${Math.abs(x)} ${x>0?'ימינה':'שמאלה'}, ולכן ${M('x = '+n(x))}. אחר כך ${Math.abs(y)} ${y>0?'למעלה':'למטה'}, ולכן ${M('y = '+n(y))}.`,{opts:mix([f(x,y),f(y,x),f(-x,y),f(x,-y)]),svg:plane(x,y)})},
+ ()=>{const x=nz(-9,9),y=nz(-9,9),i=x>0?(y>0?0:3):(y>0?1:2);return Q(`באיזה רביע נמצאת הנקודה ${M(`(${n(x)} , ${n(y)})`)}?`,names[i],`${M('x')} ${x>0?'חיובי, אז ימינה':'שלילי, אז שמאלה'}. ${M('y')} ${y>0?'חיובי, אז למעלה':'שלילי, אז למטה'}. זה הרביע ה${names[i]}.`,{opts:names})}]},
+{id:'add',t:'חיבור וחיסור עם מינוס',d:'מספרים מכוונים על ציר המספרים',
+ say:['אותו סימן: מחברים את הגדלים ושומרים על הסימן.','סימנים שונים: מחסרים את הקטן מהגדול, והסימן הוא של מי שרחוק יותר מאפס.','לחסר מספר זה כמו להוסיף את המספר הנגדי שלו. לכן מינוס של מינוס הופך לפלוס.'],
+ ex:`${M('−7 + 3')}: מתחילים ב־${M('−7')} ומתקדמים 3 צעדים ימינה. מגיעים ל־${M('−4')}. ועוד אחד: ${M('5 − (−2) = 5 + 2 = 7')}`,bad:`לחשוב ש־${M('−3 − 4')} זה 7 כי "מינוס ומינוס זה פלוס". מתחילים ב־${M('−3')} וממשיכים עוד 4 שמאלה, אז התוצאה ${M('−7')}.`,
+ k:[()=>{const a=nz(-12,12),b=a>0?-R(1,12):nz(-12,12);return calc(`${n(a)} + ${p(b)}`,a+b,`מתחילים ב־${M(n(a))} וזזים ${Math.abs(b)} ${b>0?'ימינה':'שמאלה'}. מגיעים ל־${M(n(a+b))}.`)},
+ ()=>{const a=nz(-12,12),b=-R(1,12);return calc(`${n(a)} − ${p(b)}`,a-b,`לחסר מספר שלילי זה כמו להוסיף: ${M(`${n(a)} + ${-b} = ${n(a-b)}`)}`)},
+ ()=>{const a=R(-10,8),b=R(Math.max(1,a+1),14);return calc(`${n(a)} − ${b}`,a-b,`מתחילים ב־${M(n(a))} וזזים ${b} שמאלה. מגיעים ל־${M(n(a-b))}.`)}]},
+{id:'mul',t:'כפל וחילוק עם מינוס',d:'מתי התוצאה חיובית ומתי שלילית',
+ say:['קודם מחליטים על הסימן, ואז מחשבים כרגיל.','שני סימנים זהים: התוצאה חיובית.','שני סימנים שונים: התוצאה שלילית.','כשיש כמה מספרים, סופרים מינוסים: מספר זוגי נותן פלוס, מספר אי־זוגי נותן מינוס.'],
+ ex:`${M('(−6) · 4')}: סימנים שונים, אז מינוס. ${M('6 · 4 = 24')}, ולכן התוצאה ${M('−24')}.`,bad:'להשתמש בכלל הזה גם בחיבור. הוא נכון רק בכפל ובחילוק.',
+ k:[()=>{let a=nz(-10,10),b=nz(-10,10);if(a>0&&b>0)a=-a;return calc(`${p(a)} · ${p(b)}`,a*b,`הסימנים ${a*b>0?'זהים, אז התוצאה חיובית':'שונים, אז התוצאה שלילית'}. ${M(`${Math.abs(a)} · ${Math.abs(b)} = ${Math.abs(a*b)}`)}, ולכן ${M(n(a*b))}.`)},
+ ()=>{let b=nz(-9,9),c=nz(-9,9);if(b>0&&c>0)b=-b;return calc(`${p(b*c)} : ${p(b)}`,c,`הסימנים ${c>0?'זהים, אז התוצאה חיובית':'שונים, אז התוצאה שלילית'}. ${M(`${Math.abs(b*c)} : ${Math.abs(b)} = ${Math.abs(c)}`)}, ולכן ${M(n(c))}.`)},
+ ()=>{const a=-R(1,4),b=nz(-5,5),c=nz(-4,4),k=[a,b,c].filter(x=>x<0).length;return calc(`${p(a)} · ${p(b)} · ${p(c)}`,a*b*c,`${k==1?'יש מינוס אחד':`יש ${k} מינוסים`}, מספר ${k%2?'אי־זוגי, אז התוצאה שלילית':'זוגי, אז התוצאה חיובית'}: ${M(n(a*b*c))}.`)}]},
+{id:'ord',t:'סדר פעולות חשבון',d:'מה פותרים קודם בתרגיל ארוך',
+ say:['קודם סוגריים.','אחר כך חזקות ושורשים.','אחר כך כפל וחילוק, משמאל לימין.','בסוף חיבור וחיסור, משמאל לימין.'],
+ ex:`${M('5 + 3 · (−2)')}: קודם הכפל, ${M('3 · (−2) = −6')}. אחר כך ${M('5 + (−6) = −1')}.`,bad:`לפתור לפי סדר הקריאה. ב־${M('5 + 3 · 2')} לא מתחילים ב־${M('5 + 3')}.`,
+ k:[()=>{const a=nz(-10,10),b=R(2,6),c=nz(-6,6);return calc(`${n(a)} + ${b} · ${p(c)}`,a+b*c,`קודם הכפל: ${M(`${b} · ${p(c)} = ${n(b*c)}`)}. אחר כך ${M(`${n(a)} + ${p(b*c)} = ${n(a+b*c)}`)}`)},
+ ()=>{const a=R(1,9),b=R(1,12),c=nz(-6,6);return calc(`(${a} − ${b}) · ${p(c)}`,(a-b)*c||0,`קודם הסוגריים: ${M(`${a} − ${b} = ${n(a-b)}`)}. אחר כך ${M(`${p(a-b)} · ${p(c)} = ${n((a-b)*c||0)}`)}`)},
+ ()=>{const a=R(1,15),b=R(2,6),c=nz(-6,6);return calc(`${a} − ${p(b*c)} : ${b}`,a-c,`קודם החילוק: ${M(`${p(b*c)} : ${b} = ${n(c)}`)}. אחר כך ${M(`${a} − ${p(c)} = ${n(a-c)}`)}`)},
+ ()=>{const a=R(2,5),b=R(2,4),c=R(1,20);return calc(`${c} − ${b} · ${a}²`,c-b*a*a,`קודם החזקה: ${M(`${a}² = ${a*a}`)}. אחר כך הכפל: ${M(`${b} · ${a*a} = ${b*a*a}`)}. בסוף ${M(`${c} − ${b*a*a} = ${n(c-b*a*a)}`)}`)}]},
+{id:'pow',t:'חזקות ושורשים',d:'כפל חוזר, ומה עושים כשיש מינוס',
+ say:[`חזקה היא כפל חוזר. המספר הקטן אומר כמה פעמים כופלים: ${M('2³ = 2 · 2 · 2 = 8')}`,`שורש שואל: איזה מספר חיובי כפול עצמו נותן את זה? ${M('√49 = 7')}`,`מינוס בתוך סוגריים נכלל בחזקה: ${M('(−3)² = 9')}. בלי סוגריים הוא נשאר בחוץ: ${M('−3² = −9')}`],
+ ex:`${M('(−2)³ = (−2) · (−2) · (−2)')}. שלושה מינוסים, אז התוצאה שלילית: ${M('−8')}.`,bad:`לכפול בבסיס במקום בעצמו. ${M('5²')} זה ${M('5 · 5 = 25')}, ולא ${M('5 · 2 = 10')}.`,
+ k:[()=>{const a=R(2,12);return calc(a+'²',a*a,M(`${a} · ${a} = ${a*a}`))},
+ ()=>{const a=R(2,12);return Q(`כמה זה ${M('√'+a*a)}?`,a,`כי ${M(`${a} · ${a} = ${a*a}`)}`)},
+ ()=>{const a=R(2,5);return calc(a+'³',a**3,M(`${a} · ${a} · ${a} = ${a**3}`))},
+ ()=>{const a=R(2,9);return calc(`(−${a})²`,a*a,`המינוס בתוך הסוגריים, אז כופלים גם אותו: ${M(`(−${a}) · (−${a}) = ${a*a}`)}`)},
+ ()=>{const a=R(2,9);return calc(`−${a}²`,-a*a,`אין סוגריים, אז רק ${a} בחזקה: ${M(`${a}² = ${a*a}`)}. המינוס נשאר בחוץ: ${M('−'+a*a)}.`)},
+ ()=>{const a=R(1,4);return calc(`(−${a})³`,-(a**3),`שלושה מינוסים נותנים מינוס: ${M('−'+a**3)}.`)}]},
+{id:'ang',t:'זוויות',d:'צמודות, קודקודיות, משולש ומרובע',
+ say:['זוויות צמודות יושבות יחד על קו ישר. הסכום שלהן 180°.','זוויות קודקודיות נמצאות זו מול זו בחיתוך של שני ישרים. הן שוות.','במשולש סכום הזוויות 180°, ובמרובע 360°.','במשולש שווה שוקיים זוויות הבסיס שוות. במשולש שווה צלעות כל זווית היא 60°.'],
+ ex:'במשולש יש זוויות של 50° ו־60°. ביחד 110°. השלישית: '+M('180 − 110 = 70')+', כלומר 70°.',bad:'להחליף בין צמודות לקודקודיות. צמודות משלימות ל־180°, קודקודיות שוות.',
+ k:[()=>{const a=R(7,29)*5;return Q('הזוויות צמודות. כמה מעלות הזווית שליד סימן השאלה?',180-a,`זוויות צמודות משלימות ל־180: ${M(`180 − ${a} = ${180-a}`)}`,{svg:rays(a,deg(a),'?')})},
+ ()=>{const a=R(8,28)*5;return Q('שני ישרים נחתכים. כמה מעלות הזווית שליד סימן השאלה?',a,`זוויות קודקודיות שוות, ולכן גם היא ${a}°.`,{svg:rays(a,deg(a),'?',1)})},
+ ()=>{const a=R(7,16)*5,b=R(7,16)*5;return Q('כמה מעלות הזווית שליד סימן השאלה במשולש?',180-a-b,`${M(`${a} + ${b} = ${a+b}`)}. סכום הזוויות במשולש 180, אז ${M(`180 − ${a+b} = ${180-a-b}`)}`,{svg:tri(a,b,deg(a),deg(b),'?')})},
+ ()=>{const a=R(7,15)*5;return Q(`במשולש שווה שוקיים כל זווית בסיס היא ${a}°. כמה מעלות זווית הראש?`,180-2*a,`שתי זוויות הבסיס: ${M(`${a} · 2 = ${2*a}`)}. זווית הראש: ${M(`180 − ${2*a} = ${180-2*a}`)}`,{svg:tri(a,a,deg(a),deg(a),'?')})},
+ ()=>{const a=R(4,14)*5;return Q('במשולש ישר זווית, כמה מעלות הזווית שליד סימן השאלה?',90-a,`הזווית הישרה היא 90, ולכן לשתי האחרות נשארות 90 ביחד: ${M(`90 − ${a} = ${90-a}`)}`,{svg:tri(89.99,a,'90°',deg(a),'?')})},
+ ()=>{const a=R(12,20)*5,b=R(12,20)*5,c=R(12,20)*5;return Q(`במרובע יש זוויות של ${a}°, ${b}° ו־${c}°. כמה מעלות הזווית הרביעית?`,360-a-b-c,`${M(`${a} + ${b} + ${c} = ${a+b+c}`)}. סכום הזוויות במרובע 360, אז ${M(`360 − ${a+b+c} = ${360-a-b-c}`)}`)}]},
+{id:'alg',t:'ביטויים אלגבריים',d:'אות במקום מספר',
+ say:['האות היא מקום ריק למספר. כשאומרים לנו מה המספר, שמים אותו במקום האות.',`בין מספר לאות יש כפל שלא כותבים: ${M('3x')} זה ${M('3 · x')}.`,'אחרי ההצבה פותרים לפי סדר פעולות. מספר שלילי מציבים בתוך סוגריים.'],
+ ex:`כמה זה ${M('4x + 1')} כאשר ${M('x = −2')}? ${M('4 · (−2) + 1 = −8 + 1 = −7')}`,bad:`לכתוב את הספרות צמוד. אם ${M('x = 5')}, אז ${M('3x')} זה 15, ולא 35.`,
+ k:[()=>{const a=R(2,8),b=R(1,12),x=nz(-6,6);return Q(`כמה זה ${M(`${a}x + ${b}`)} כאשר ${M('x = '+n(x))}?`,a*x+b,M(`${a} · ${p(x)} + ${b} = ${n(a*x)} + ${b} = ${n(a*x+b)}`))},
+ ()=>{const a=R(5,20),b=R(2,5),x=nz(-5,6);return Q(`כמה זה ${M(`${a} − ${b}x`)} כאשר ${M('x = '+n(x))}?`,a-b*x,`קודם הכפל: ${M(`${b} · ${p(x)} = ${n(b*x)}`)}. אחר כך ${M(`${a} − ${p(b*x)} = ${n(a-b*x)}`)}`)},
+ ()=>{const a=R(2,6),b=a+R(1,5);const [q,w,h]=pick([[`מחברת עולה ${M('x')} שקלים. כמה עולות ${a} מחברות ועט ב־${b} שקלים?`,`${a}x + ${b}`,`${a} מחברות עולות ${M(a+'x')}, ועוד ${b} על העט.`],[`לדנה יש ${M('x')} מדבקות. ליואב יש פי ${a} פחות ${b}. כמה יש ליואב?`,`${a}x − ${b}`,`פי ${a} זה ${M(a+'x')}, ואז מורידים ${b}.`],[`חושבים על מספר ${M('x')}, מוסיפים לו ${b} וכופלים את התוצאה ב־${a}. מה מקבלים?`,`${a}(x + ${b})`,`קודם מוסיפים, לכן החיבור בתוך סוגריים, ואז כופלים ב־${a}.`]]);return Q(q,w,h,{opts:mix([`${a}x + ${b}`,`${a}x − ${b}`,`${a}(x + ${b})`,`${b}x + ${a}`])})}]},
+{id:'area',t:'שטחים',d:'מלבן ומשולש',
+ say:['שטח מלבן: אורך כפול רוחב.','שטח משולש: בסיס כפול הגובה לבסיס, חלקי 2. משולש הוא חצי ממלבן.','שטח מודדים בסמ״ר, כי סופרים ריבועים.'],
+ ex:`משולש עם בסיס 8 וגובה 5: ${M('8 · 5 : 2 = 20')} סמ״ר.`,bad:'לשכוח לחלק ב־2 במשולש, או לחשב היקף במקום שטח.',
+ k:[()=>{const a=R(3,12),b=R(3,12);return Q(`מה שטח המלבן שצלעותיו ${a} ס״מ ו־${b} ס״מ? (בסמ״ר)`,a*b,M(`${a} · ${b} = ${a*b}`))},
+ ()=>{const a=R(2,7)*2,b=R(3,10);return Q('מה שטח המשולש? (בסמ״ר)',a*b/2,`בסיס כפול גובה חלקי 2: ${M(`${a} · ${b} : 2 = ${a*b/2}`)}`,{svg:S(300,180,`<path d="M40 145L260 145L170 25Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+`<path d="M170 25V145M170 133h12v12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>`+T(150,165,a)+T(154,95,b,'var(--o)'))})},
+ ()=>{const a=R(3,10),b=R(3,10);return Q(`שטח מלבן הוא ${a*b} סמ״ר, וצלע אחת היא ${a} ס״מ. מה אורך הצלע השנייה? (בס״מ)`,b,`הפוך מכפל זה חילוק: ${M(`${a*b} : ${a} = ${b}`)}`)}]}
+];
+const dg=s=>s.replace(/\d+°/g,M);
+TOP.forEach(t=>{t.say=t.say.map(dg);t.ex=dg(t.ex);t.bad=dg(t.bad);t.k=t.k.map(f=>()=>{const q=f();q.q=dg(q.q);q.how=dg(q.how);return q})});
+window.TOP=TOP;
+/* saved stars */
+let sv={};try{sv=JSON.parse(localStorage.arbelMath||'{}')}catch{}
+const save=()=>{try{localStorage.arbelMath=JSON.stringify(sv)}catch{}};
+const stars=k=>`<span class="st" role="img" aria-label="${k||0} מתוך 3 כוכבים">${'★'.repeat(k||0)}${'☆'.repeat(3-(k||0))}</span>`;
+let g=null; /* {id,qs,i,first,inp,fb} */
+const app=$('app'),by=id=>TOP.find(t=>t.id==id);
+const mk=(t,i)=>{const k=i%t.k.length;return{...t.k[k](),t:t.id,k}};
+const start=id=>{let qs;if(id=='mix')qs=mix([...TOP,...mix(TOP).slice(0,4)]).map(t=>mk(t,R(0,9)));else{const t=by(id);qs=[];while(qs.length<8){const q=mk(t,qs.length);if(!qs.some(z=>z.q==q.q&&z.svg==q.svg))qs.push(q)}qs=mix(qs)}g={id,qs,base:qs.length,i:0,first:0,inp:'',fb:null};draw();scrollTo(0,0)};
+const go=h=>{g=null;if(location.hash=='#'+h)draw();else location.hash=h;scrollTo(0,0)};
+function draw(){
+ const h=location.hash.slice(1),t=by(h);$('hero').parentNode.hidden=!!(g||t);
+ if(g)return play();
+ if(t){app.innerHTML=`<div class="box"><div class="row"><h2 style="margin:0">${t.t}</h2><button class="alt" id="home">לכל הנושאים</button></div><ul>${t.say.map(s=>`<li>${s}</li>`).join('')}</ul><div class="ex"><b>דוגמה.</b> ${t.ex}</div><div class="warn"><b>טעות נפוצה:</b> ${t.bad}</div><button class="go" id="st">מתחילים לתרגל</button></div>`;$('home').onclick=()=>go('home');$('st').onclick=()=>start(t.id);return}
+ app.innerHTML=`<div class="row"><h2 style="margin:0">במה מתחילים?</h2><button class="go" id="mx">תרגול מעורב, 12 שאלות</button></div><div class="grid">${TOP.map(t=>`<button class="t" data-t="${t.id}"><h3>${t.t}</h3><span>${t.d}</span>${stars(sv[t.id])}</button>`).join('')}</div><p class="note">הנושאים נבחרו לפי תוכנית משרד החינוך לכיתה ז עד סוף דצמבר. הכוכבים נשמרים במכשיר הזה.</p>`;
+ $('mx').onclick=()=>start('mix');app.querySelectorAll('.t').forEach(b=>b.onclick=()=>go(b.dataset.t))}
+function play(){
+ const q=g.qs[g.i],T0=g.id=='mix'?'תרגול מעורב':by(g.id).t;
+ if(!q){const r=g.first/g.base,k=r==1?3:r>=.75?2:r>=.5?1:0;if(k>(sv[g.id]||0)){sv[g.id]=k;save()}
+  app.innerHTML=`<div class="box" style="text-align:center"><h2>${['עוד סיבוב אחד וזה יושב','התחלה טובה','יפה מאוד','מושלם!'][k]}</h2><div style="font-size:30px">${stars(k)}</div><p style="margin:8px auto 16px">${g.first} מתוך ${g.base} נכונות בניסיון הראשון.</p><button class="go" id="ag">עוד סיבוב</button> <button class="alt" id="home">לכל הנושאים</button></div>`;const id=g.id;$('ag').onclick=()=>start(id);$('home').onclick=()=>go('home');return}
+ const f=g.fb;
+ app.innerHTML=`<div class="box"><div class="row"><b>${T0}</b><span>שאלה ${g.i+1} מתוך ${g.qs.length}</span><button class="alt" id="home">יציאה</button></div><div class="bar"><i style="width:${g.i/g.qs.length*100}%"></i></div><div class="q">${q.q}</div>${q.svg?`<div class="pic">${q.svg}</div>`:''}
+ ${f?`<div class="fb ${f.ok?'good':'bad'}" role="status"><b class="r">${f.ok?pick(['נכון!','בדיוק!','יפה!']):`התשובה: ${M(typeof q.a=='number'?n(q.a):q.a)}`}</b>${f.ok?'':`ענית ${M(f.v)}. `}${q.how}${f.ok?'':'<br>תגיע עוד שאלה דומה בסוף הסיבוב.'}</div><button class="go" id="nx">ממשיכים</button>`
+ :q.opts?`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${M(o)}</button>`).join('')}</div>`
+ :`<div id="out" aria-live="polite">${g.inp||'&nbsp;'}</div><div class="pad">${[7,8,9,4,5,6,1,2,3,'−',0,'⌫'].map(k=>`<button data-k="${k}"${k=='⌫'?' aria-label="מחיקה"':k=='−'?' aria-label="מינוס"':''}>${k}</button>`).join('')}<button class="go" id="ck">בדיקה</button></div>`}</div>`;
+ $('home').onclick=()=>go('home');
+ if(f){$('nx').onclick=next;$('nx').focus({preventScroll:true})}
+ app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ans(q.opts[b.dataset.o]));
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+ if($('ck'))$('ck').onclick=chk}
+const next=()=>{g.i++;g.fb=null;g.inp='';draw()};
+const key=k=>{if(k=='⌫')g.inp=g.inp.slice(0,-1);else if(k=='−')g.inp=g.inp[0]=='−'?g.inp.slice(1):'−'+g.inp;else if(g.inp.length<6)g.inp+=k;$('out').innerHTML=g.inp||'&nbsp;'};
+const chk=()=>{if(/\d/.test(g.inp))ans(+g.inp.replace('−','-'))};
+const ans=v=>{const q=g.qs[g.i],ok=v===q.a||(v===0&&q.a===0);if(g.i<g.base){if(ok)g.first++}if(!ok&&g.qs.length<g.base+4)g.qs.push(mk(by(q.t),q.k));g.fb={ok,v:typeof v=='number'?n(v):v};draw()};
+addEventListener('keydown',e=>{if(!g||e.ctrlKey||e.metaKey||!$('out'))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key=='-')key('−');else if(e.key=='Backspace')key('⌫');else if(e.key=='Enter'&&e.target.tagName!='BUTTON'){e.preventDefault();chk()}});
+addEventListener('hashchange',()=>{g=null;draw()});
+/* live number line */
+let a=-3,b=5;
+const line=()=>{const w=$('line').clientWidth||600,X=v=>20+(v+12)*(w-40)/24,s=a+b,st=w<560?4:2;let o=`<line x1="6" x2="${w-6}" y1="78" y2="78" stroke="#fff" stroke-width="3"/>`;
+ for(let i=-12;i<=12;i++){o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${i?72:64}" y2="${i?84:92}" stroke="#fff" stroke-width="2"/>`;if(i%st==0)o+=`<text x="${X(i)}" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${n(i)}</text>`}
+ const d=Math.sign(b);for(let i=0;i<Math.abs(b);i++){const u=X(a+i*d),v=X(a+(i+1)*d);o+=`<path d="M${u} 70Q${(u+v)/2} 30 ${v} 70" fill="none" stroke="#ffb35c" stroke-width="4"/>`}
+ o+=`<circle cx="${X(a)}" cy="78" r="8" fill="#fff"/><circle cx="${X(s)}" cy="78" r="11" fill="#ffb35c"/>`;
+ $('line').innerHTML=`<svg viewBox="0 0 ${w} 114" role="img" aria-label="ציר מספרים">${o}</svg>`;$('av').textContent=n(a);$('bv').textContent=n(b);$('eq').textContent=`${n(a)} + ${p(b)} = ${n(s)}`};
+const mv=(x,y)=>{if(Math.abs(a+x)<=6&&Math.abs(b+y)<=6){a+=x;b+=y;line()}};
+$('am').onclick=()=>mv(-1,0);$('ap').onclick=()=>mv(1,0);$('bm').onclick=()=>mv(0,-1);$('bp').onclick=()=>mv(0,1);
+const ro=new ResizeObserver(line);ro.observe($('line'));
+const hot=window.claude?.hot,boot=d=>{if(d?.g)g=d.g;draw()};
+hot?.snapshot?.(()=>({g}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
